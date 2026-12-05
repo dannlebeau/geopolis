@@ -211,6 +211,8 @@
         .tag{font-size:.7rem;padding:.18rem .55rem;border-radius:50px;border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace}
         .srv-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;font-size:.8rem;font-weight:600;color:var(--cyan);text-decoration:none;position:relative;z-index:1}
         .srv-more i{font-size:.72rem;transition:transform .25s}
+        .srv-grid-4{grid-template-columns:repeat(4,1fr)}
+        .srv-sub{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--text);margin:3.5rem 0 1.4rem}
         .srv-more:hover i{transform:translateX(3px)}
         .law-ref{font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.03em;margin-bottom:.6rem;display:inline-block;padding:.22rem .6rem;border-radius:5px;position:relative;z-index:1;font-weight:500}
         .law-ref.cyan{color:var(--cyan);background:var(--cyan-dim)}
@@ -315,13 +317,13 @@
             .nav-links{display:none}.nav-toggle{display:block}
             .nos-grid,.plat-grid,.contact-grid{grid-template-columns:1fr}
             .srv-hdr{grid-template-columns:1fr}
-            .srv-grid{grid-template-columns:1fr 1fr}
+            .srv-grid,.srv-grid-4{grid-template-columns:1fr 1fr}
             .team-grid{grid-template-columns:1fr 1fr}
             .footer-top{grid-template-columns:1fr 1fr}
             section{padding:5rem 1.5rem}
         }
         @media(max-width:580px){
-            .srv-grid,.team-grid{grid-template-columns:1fr}
+            .srv-grid,.srv-grid-4,.team-grid{grid-template-columns:1fr}
             .form-row{grid-template-columns:1fr}
             .hero-bottom{gap:2rem}
             .footer-top{grid-template-columns:1fr}
@@ -568,16 +570,6 @@
                 <a class="srv-more" href="catastro-arbolado.html">Cómo funciona <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <!-- Plataforma Geoespacial Web (SITIC) -->
-            <div class="srv-card c-cyan reveal d7">
-                <div class="srv-ico cyan"><i class="fas fa-map-location-dot"></i></div>
-                <h3>Plataforma Geoespacial Web · SITIC</h3>
-                <p>Nuestro geoportal propio para explorar, analizar y compartir capas geográficas en línea. Desarrollo a medida de plataformas SIG web para instituciones y proyectos.</p>
-                <div class="tags">
-                    <span class="tag">SITIC</span><span class="tag">Open Source</span><span class="tag">WebGIS</span><span class="tag">Visor Territorial</span>
-                </div>
-            </div>
-
             <!-- SIG & Cartografía Digital -->
             <div class="srv-card c-cyan reveal d8">
                 <div class="srv-ico cyan"><i class="fas fa-map"></i></div>
@@ -596,6 +588,54 @@
                 <div class="tags">
                     <span class="tag">Satelital</span><span class="tag">Drones</span><span class="tag">Ortomosaico</span>
                 </div>
+            </div>
+
+        </div>
+
+        <h3 class="srv-sub reveal">Plataformas y formación</h3>
+        <div class="srv-grid srv-grid-4">
+
+            <!-- Plataforma Geoespacial Web (SITIC) -->
+            <div class="srv-card c-cyan reveal d7">
+                <div class="srv-ico cyan"><i class="fas fa-map-location-dot"></i></div>
+                <h3>Plataforma Geoespacial Web · SITIC</h3>
+                <p>Nuestro geoportal propio para explorar, analizar y compartir capas geográficas en línea. Desarrollo a medida de plataformas SIG web para instituciones y proyectos.</p>
+                <div class="tags">
+                    <span class="tag">SITIC</span><span class="tag">Open Source</span><span class="tag">WebGIS</span><span class="tag">Visor Territorial</span>
+                </div>
+            </div>
+
+            <!-- Academia Geopolis -->
+            <div class="srv-card c-green reveal d1">
+                <div class="srv-ico green"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Academia Geopolis · Cursos e-learning</h3>
+                <p>Diseño y producción de cursos e-learning sobre territorio, cambio climático y riesgo: cápsulas de video, evaluaciones y mapas interactivos del propio barrio, empaquetados en SCORM para la plataforma de cada institución.</p>
+                <div class="tags">
+                    <span class="tag">SCORM</span><span class="tag">Moodle</span><span class="tag">Educación ambiental</span>
+                </div>
+                <a class="srv-more" href="academia.html">Cómo trabajamos <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- API de Mapas -->
+            <div class="srv-card c-cyan reveal d2">
+                <div class="srv-ico cyan"><i class="fas fa-route"></i></div>
+                <h3>API de Mapas Geopolis</h3>
+                <p>Mapas base, geocodificación, autocompletado de direcciones y cálculo de rutas sobre software abierto y datos de Chile. Una alternativa de costo fijo a las suscripciones comerciales de mapas.</p>
+                <div class="tags">
+                    <span class="tag">Geocodificación</span><span class="tag">Rutas</span><span class="tag">Open Source</span>
+                </div>
+                <a class="srv-more" href="api-mapas.html">Qué incluye <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- SIG Corporativo -->
+            <div class="srv-card c-purple reveal d3">
+                <div class="srv-ico purple"><i class="fas fa-server"></i></div>
+                <h3>SIG Corporativo · Abierto y ArcGIS</h3>
+                <p>Desarrollo, mantención y soporte de plataformas SIG institucionales, sobre ArcGIS Enterprise y .NET o sobre PostGIS, GeoServer y QGIS. Bolsas de horas con niveles de servicio.</p>
+                <div class="tags">
+                    <span class="tag">ArcGIS Enterprise</span><span class="tag">PostGIS</span><span class="tag">.NET</span><span class="tag">Python</span>
+                </div>
+                <a class="srv-more" href="sig-corporativo.html">Ver tecnologías <i class="fas fa-arrow-right"></i></a>
             </div>
 
         </div>
@@ -864,6 +904,9 @@
                 <li><a href="#servicios">Planificación</a></li>
                 <li><a href="#servicios">Plataformas Web</a></li>
                 <li><a href="#servicios">Análisis Espacial</a></li>
+                <li><a href="academia.html">Academia</a></li>
+                <li><a href="api-mapas.html">API de Mapas</a></li>
+                <li><a href="sig-corporativo.html">SIG Corporativo</a></li>
             </ul>
         </div>
         <div class="f-col">
