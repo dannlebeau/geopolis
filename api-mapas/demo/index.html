@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground · Demo API de Mapas · Geopolis</title>
+    <meta name="description" content="Demo de Geopolis: mapas base, autocompletado, geocodificación, rutas, matriz y zona horaria sobre software abierto, con respuesta en formato compatible.">
+    <meta name="robots" content="noindex">
+    <script>
+        // Tema antes de pintar: Sistema (sin atributo), Claro u Oscuro.
+        (function () { try { var t = localStorage.getItem('geopolis-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assests/logo-geopolis.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="assets/api.css">
+</head>
+<body>
+
+<header class="cab">
+    <a class="cab-logo" href="../../api-mapas.html" title="Volver a API de Mapas">Geo<span>polis</span><small>API de Mapas</small></a>
+    <nav class="pestanas" aria-label="Demo">
+        <a href="./" aria-current="page"><i class="fas fa-flask"></i> Playground</a>
+    </nav>
+    <span class="cab-demo">Demo</span>
+    <button class="btn-icono" id="btnTema" type="button"><i class="fas fa-circle-half-stroke"></i></button>
+</header>
+
+<div class="visor">
+    <aside class="panel" aria-label="Servicios de la API">
+
+        <div class="tabs" role="tablist" aria-label="Servicio">
+            <button role="tab" id="tab-buscar" aria-controls="v-buscar" aria-selected="true">Buscar</button>
+            <button role="tab" id="tab-rutas" aria-controls="v-rutas" aria-selected="false" tabindex="-1">Rutas</button>
+            <button role="tab" id="tab-matriz" aria-controls="v-matriz" aria-selected="false" tabindex="-1">Matriz</button>
+            <button role="tab" id="tab-mapa" aria-controls="v-mapa" aria-selected="false" tabindex="-1">Mapa base</button>
+        </div>
+
+        <!-- Buscar: autocompletado, geocodificación, inversa y zona horaria -->
+        <section class="vista" id="v-buscar" role="tabpanel" aria-labelledby="tab-buscar">
+            <p class="ayuda">Escribe una dirección o un lugar de Chile. También puedes tocar el mapa para saber qué dirección hay en ese punto.</p>
+            <form id="frmBuscar" novalidate>
+                <div class="combo" data-combo="buscar">
+                    <label for="txtBuscar">Dirección o lugar</label>
+                    <input type="text" id="txtBuscar" placeholder="Ej.: Moneda 1160, Santiago" autocomplete="off" spellcheck="false">
+                </div>
+            </form>
+            <div class="resultado" id="resBuscar" hidden aria-live="polite"></div>
+        </section>
+
+        <!-- Rutas -->
+        <section class="vista" id="v-rutas" role="tabpanel" aria-labelledby="tab-rutas" hidden>
+            <p class="ayuda">Elige origen y destino escribiendo o tocando el mapa (primero el origen, luego el destino).</p>
+            <div class="perfiles" role="group" aria-label="Modo de viaje">
+                <button type="button" data-perfil="car" aria-pressed="true"><i class="fas fa-car"></i> Auto</button>
+                <button type="button" data-perfil="foot" aria-pressed="false"><i class="fas fa-person-walking"></i> A pie</button>
+                <button type="button" data-perfil="bike" aria-pressed="false"><i class="fas fa-bicycle"></i> Bicicleta</button>
+            </div>
+            <div class="campo combo" data-combo="origen">
+                <label for="txtOrigen"><span class="letra">A</span> Origen</label>
+                <input type="text" id="txtOrigen" placeholder="Dirección de origen" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="campo combo" data-combo="destino">
+                <label for="txtDestino"><span class="letra b">B</span> Destino</label>
+                <input type="text" id="txtDestino" placeholder="Dirección de destino" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="acciones-fila">
+                <button class="btn chico" type="button" id="btnInvertir"><i class="fas fa-arrow-right-arrow-left"></i> Invertir</button>
+                <button class="btn chico" type="button" id="btnLimpiarRuta"><i class="fas fa-eraser"></i> Limpiar</button>
+            </div>
+            <div class="resultado" id="resRuta" hidden aria-live="polite"></div>
+        </section>
+
+        <!-- Matriz -->
+        <section class="vista" id="v-matriz" role="tabpanel" aria-labelledby="tab-matriz" hidden>
+            <p class="ayuda">Toca el mapa para agregar hasta 6 puntos. La matriz da el tiempo y la distancia en auto entre todos ellos, en una sola llamada.</p>
+            <ul class="puntos" id="listaPuntos"></ul>
+            <div class="acciones-fila">
+                <button class="btn chico" type="button" id="btnEjemploMatriz"><i class="fas fa-wand-magic-sparkles"></i> Usar 4 puntos de ejemplo</button>
+                <button class="btn chico" type="button" id="btnLimpiarMatriz"><i class="fas fa-eraser"></i> Limpiar</button>
+            </div>
+            <div id="resMatriz" aria-live="polite"></div>
+        </section>
+
+        <!-- Mapa base -->
+        <section class="vista" id="v-mapa" role="tabpanel" aria-labelledby="tab-mapa" hidden>
+            <p class="ayuda">Teselas vectoriales: el estilo se cambia sin volver a descargar el mapa, y puede llevar los colores de la institución.</p>
+            <div class="estilos" role="group" aria-label="Estilo del mapa">
+                <button type="button" data-estilo="auto" aria-pressed="true">Según el tema</button>
+                <button type="button" data-estilo="positron" aria-pressed="false">Claro</button>
+                <button type="button" data-estilo="dark" aria-pressed="false">Oscuro</button>
+                <button type="button" data-estilo="liberty" aria-pressed="false">A color</button>
+            </div>
+            <div class="acciones-fila" style="margin-top:.7rem">
+                <button class="btn chico" type="button" id="btnImagen"><i class="fas fa-image"></i> Descargar como imagen (mapa estático)</button>
+            </div>
+            <p class="ayuda" style="margin-top:.8rem">Así se usa en una página, con MapLibre:</p>
+            <pre class="codigo" id="codigoMapa"></pre>
+        </section>
+
+        <!-- Respuesta -->
+        <section class="bloque">
+            <h2><i class="fas fa-code"></i> Respuesta</h2>
+            <div class="formato" role="group" aria-label="Formato de la respuesta">
+                <button type="button" data-formato="compatible" aria-pressed="true">Formato compatible</button>
+                <button type="button" data-formato="abierto" aria-pressed="false">Formato abierto</button>
+            </div>
+            <p class="peticion" id="peticion">Haz una búsqueda para ver la respuesta.</p>
+            <pre class="json" id="json" tabindex="0" aria-label="Respuesta en JSON"></pre>
+            <div class="acciones-fila"><button class="btn chico" type="button" id="btnCopiar" disabled><i class="fas fa-copy"></i> Copiar JSON</button></div>
+        </section>
+
+        <section class="bloque">
+            <h2><i class="fas fa-calculator"></i> Llamadas en esta sesión</h2>
+            <div class="contador" id="contador"></div>
+            <p style="font-size:.76rem;color:var(--muted);margin-top:.5rem">En una suscripción por llamada cada una se cobra. En la API Geopolis el precio es anual y fijo.</p>
+        </section>
+
+        <p class="aviso">Esta demo usa los servidores públicos de prueba de Photon, OSRM (FOSSGIS) y OpenFreeMap, que no están hechos para uso en producción. El servicio real corre en servidores dedicados, con datos de Chile actualizados.</p>
+    </aside>
+
+    <div class="mapa-caja">
+        <div id="mapa" role="region" aria-label="Mapa"></div>
+        <div class="cargando" id="cargando" hidden><i class="fas fa-spinner fa-spin"></i> Consultando…</div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="assets/tema.js"></script>
+<script src="assets/formatos.js"></script>
+<script src="assets/playground.js"></script>
+</body>
+</html>

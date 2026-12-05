@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor ArcGIS + OGC · Demo SIG Corporativo · Geopolis</title>
+    <meta name="description" content="Demo de Geopolis: un visor web que consume a la vez servicios ArcGIS REST y estándares OGC (WMS y OGC API Features).">
+    <meta name="robots" content="noindex">
+    <script>
+        // Tema antes de pintar: Sistema (sin atributo), Claro u Oscuro.
+        (function () { try { var t = localStorage.getItem('geopolis-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assests/logo-geopolis.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="assets/sig.css">
+</head>
+<body>
+
+<header class="cab">
+    <a class="cab-logo" href="../../sig-corporativo.html" title="Volver a SIG Corporativo">Geo<span>polis</span><small>SIG Corporativo</small></a>
+    <nav class="pestanas" aria-label="Partes del demo">
+        <a href="./" aria-current="page"><i class="fas fa-layer-group"></i> Visor ArcGIS + OGC</a>
+        <a href="mesa.html"><i class="fas fa-headset"></i> Mesa de soporte</a>
+    </nav>
+    <span class="cab-demo">Demo</span>
+    <button class="btn-icono" id="btnTema" type="button"><i class="fas fa-circle-half-stroke"></i></button>
+</header>
+
+<div class="visor">
+    <aside class="panel" aria-label="Capas y servicios">
+
+        <section class="bloque">
+            <h2><i class="fas fa-building"></i> ArcGIS REST</h2>
+            <div class="capa" id="capaSbap">
+                <div class="capa-cab">
+                    <input type="checkbox" id="chkSbap" checked>
+                    <label class="capa-nombre" for="chkSbap" style="color:var(--text);margin:0">
+                        Áreas protegidas de Chile
+                        <span class="capa-tipo">FeatureServer · SBAP / MMA</span>
+                    </label>
+                </div>
+                <div class="capa-cuerpo">
+                    <label for="selCategoria">Categoría (filtro que resuelve el servidor)</label>
+                    <select id="selCategoria"><option value="">Todas</option></select>
+                    <ul class="leyenda" id="leyendaSbap" aria-label="Leyenda por categoría"></ul>
+                    <p class="capa-estado" id="estadoSbap" aria-live="polite">Cargando…</p>
+                    <button class="btn chico" id="btnGeojson" type="button" style="margin-top:.5rem" disabled><i class="fas fa-download"></i> Lo visible en GeoJSON</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bloque">
+            <h2><i class="fas fa-code-branch"></i> Estándares OGC</h2>
+            <div class="capa">
+                <div class="capa-cab">
+                    <input type="checkbox" id="chkRelieve" checked>
+                    <label class="capa-nombre" for="chkRelieve" style="color:var(--text);margin:0">
+                        Relieve SRTM sombreado
+                        <span class="capa-tipo">WMS · MapServer (terrestris)</span>
+                    </label>
+                </div>
+                <div class="capa-cuerpo">
+                    <label for="rngRelieve">Opacidad</label>
+                    <div class="opacidad"><input type="range" id="rngRelieve" min="0" max="100" value="55"><span class="mono" id="txtRelieve">55 %</span></div>
+                </div>
+            </div>
+            <div id="capasExtra"></div>
+        </section>
+
+        <section class="bloque">
+            <h2><i class="fas fa-plug"></i> Conectar un servicio</h2>
+            <form id="frmConectar" novalidate>
+                <label for="txtUrl">URL de una capa ArcGIS REST, un WMS o una colección OGC API Features</label>
+                <div class="conectar">
+                    <input type="url" id="txtUrl" placeholder="https://…" autocomplete="off" spellcheck="false">
+                    <button class="btn primario" id="btnConectar" type="submit">Conectar</button>
+                </div>
+                <p class="error" id="errConectar" role="alert" hidden></p>
+            </form>
+            <div class="ejemplos" aria-label="Ejemplos">
+                <button type="button" data-url="https://services2.arcgis.com/cRH3tEMPESJz6DMX/arcgis/rest/services/humedales_V_Norte/FeatureServer">ArcGIS: humedales de Valparaíso</button>
+                <button type="button" data-url="https://wms.gebco.net/mapserv?service=WMS&amp;request=GetCapabilities">WMS: batimetría GEBCO</button>
+                <button type="button" data-url="https://demo.pygeoapi.io/stable/collections/lakes">OGC API Features: lagos (pygeoapi)</button>
+            </div>
+        </section>
+
+        <section class="bloque">
+            <h2><i class="fas fa-list-ul"></i> Registro de consultas</h2>
+            <ul class="registro" id="registro" aria-live="polite"></ul>
+        </section>
+
+        <p class="aviso">Demo con servicios públicos de terceros: si uno no responde, el registro lo muestra. En un proyecto real el visor consume los servicios de la institución, con o sin autenticación.</p>
+    </aside>
+
+    <div class="mapa-caja">
+        <div id="mapa" role="region" aria-label="Mapa"></div>
+        <div class="cargando" id="cargando" hidden><i class="fas fa-spinner fa-spin"></i> Consultando…</div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/tema.js"></script>
+<script src="assets/visor.js"></script>
+</body>
+</html>

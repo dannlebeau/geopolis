@@ -31,6 +31,48 @@ cd visualizador/demo
 node scripts/generar-cache.mjs "Arica" "Arica y Parinacota"
 ```
 
+## Academia: módulo de ejemplo (demo)
+
+`academia/demo/` es un módulo e-learning completo, «El calor en tu barrio», enlazado desde `academia.html`. No necesita servidor propio: todo es estático.
+
+- `index.html` y `assets/`: el curso (pasos, cápsulas narradas con la voz del navegador, cuestionarios, mapa, certificado). El avance se guarda en el navegador y, dentro de un LMS, por SCORM 1.2 (`assets/scorm.js`).
+- `datos/independencia.json`: límite comunal y áreas verdes de Independencia (OpenStreetMap) y una grilla de 100 m con la distancia al área verde más cercana.
+- `prueba-scorm.html`: LMS simulado que muestra cada llamada SCORM del curso. No va en el paquete.
+- `descargas/modulo-calor-scorm12.zip`: el paquete SCORM para subir a Moodle u otro LMS.
+
+Para regenerar los datos o el paquete (desde `academia/demo`):
+
+```bash
+node scripts/generar-datos.mjs          # consulta Overpass; necesita internet
+node scripts/empaquetar-scorm.mjs       # después de cambiar cualquier archivo del curso
+```
+
+## SIG Corporativo: visor y mesa de soporte (demo)
+
+`sig-corporativo/demo/` es estático y está enlazado desde `sig-corporativo.html`.
+
+- `index.html` y `assets/visor.js`: visor que consume a la vez ArcGIS REST (áreas protegidas del SBAP) y servicios OGC (WMS, OGC API Features). Depende de servicios públicos de terceros: si uno no responde, el registro de consultas lo muestra.
+- `mesa.html`, `assets/mesa.js` y `assets/horas-habiles.js`: mesa de soporte con bolsa de horas y plazos en horas hábiles. Los datos quedan en el navegador. Los feriados están en `horas-habiles.js` (2026-2027).
+
+Para probar el cálculo de horas hábiles (desde `sig-corporativo/demo`):
+
+```bash
+node scripts/probar-horas-habiles.cjs
+```
+
+## API de Mapas: playground (demo)
+
+`api-mapas/demo/` es estático y está enlazado desde `api-mapas.html`.
+
+- `index.html` y `assets/playground.js`: mapa base, autocompletado, geocodificación directa e inversa, zona horaria, rutas y matriz. Usa los servidores públicos de prueba de Photon, OSRM (FOSSGIS) y OpenFreeMap, que no son para producción.
+- `assets/formatos.js`: convierte las respuestas abiertas al formato compatible con las APIs comerciales.
+
+Para probar las conversiones (desde `api-mapas/demo`, sin red):
+
+```bash
+node scripts/probar-formatos.cjs
+```
+
 ## Secciones
 
 | Sección | Descripción |

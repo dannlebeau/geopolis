@@ -4,6 +4,43 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-05
+
+### Added
+
+- Demo de la API de Mapas en `api-mapas/demo/`, enlazado desde `api-mapas.html` con el botón "Abrir el playground".
+  - Mapa base con teselas vectoriales (MapLibre y OpenFreeMap), con estilo claro, oscuro o a color, y descarga como imagen.
+  - Autocompletado y geocodificación de direcciones de Chile (Photon), con el nivel de precisión de cada resultado: número de casa, calle, lugar o zona.
+  - Geocodificación inversa al tocar el mapa y zona horaria oficial del punto, con las zonas propias de Magallanes y Rapa Nui.
+  - Rutas en auto, a pie y en bicicleta, con puntos arrastrables, y matriz de tiempos y distancias de hasta 6 puntos (OSRM de FOSSGIS).
+  - Cada respuesta se ve en formato abierto y en formato compatible con las APIs comerciales de geocodificación, rutas, matriz, autocompletado y zona horaria.
+  - Contador de las llamadas de la sesión por tipo de servicio.
+  - Prueba de las conversiones de formato: `node scripts/probar-formatos.cjs`.
+  - Selector de tema Sistema / Claro / Oscuro.
+
+## [0.4.0] - 2026-12-05
+
+### Added
+
+- Demo de SIG Corporativo en `sig-corporativo/demo/`, enlazado desde `sig-corporativo.html` con los botones "Ver el visor" y "Ver la mesa de soporte".
+  - Visor ArcGIS + OGC: las áreas protegidas del SBAP (ArcGIS REST) y un relieve SRTM por WMS en el mismo mapa. Pide solo lo que está a la vista, simplificado según el zoom, filtra por categoría en el servidor y cuenta por categoría con una consulta de estadísticas. Al tocar un área muestra su ficha y el enlace al registro en el servicio.
+  - Campo para conectar cualquier capa ArcGIS REST, WMS u OGC API Features, con ejemplos. Avisa cuando el servicio corta la respuesta por su tope de entidades.
+  - Registro de cada consulta con su URL, estado, tamaño y tiempo.
+  - Mesa de soporte: bolsa de 100 horas, plazos de respuesta y solución por prioridad en horas hábiles (lunes a viernes de 09:00 a 18:00, sin feriados), relojes que se detienen fuera de horario, registro de horas, cumplimiento de plazos, aviso al 80 % de la bolsa e informe en CSV o impreso.
+  - Prueba del cálculo de horas hábiles: `node scripts/probar-horas-habiles.cjs`.
+  - Selector de tema Sistema / Claro / Oscuro.
+
+## [0.3.0] - 2026-12-05
+
+### Added
+
+- Demo de la Academia en `academia/demo/`: módulo e-learning «El calor en tu barrio», enlazado desde `academia.html` con los botones "Ver demo" y "Descargar paquete SCORM".
+  - Pasos con la estructura de un curso real: diagnóstico sin nota, cápsulas con voz del navegador y subtítulos, lectura descargable, infografía, caso práctico, quiz que desbloquea la segunda parte con 60 %, foro, trabajo breve, evaluación final con 70 % y certificado descargable marcado como demo.
+  - Mapa de Independencia con la distancia de cada cuadro de 100 m al área verde pública más cercana (OpenStreetMap). Al tocarlo indica el refugio de sombra más cercano y los minutos caminando.
+  - El avance se guarda en el navegador y, dentro de un LMS, por SCORM 1.2: estado, nota y datos para retomar.
+  - Paquete `descargas/modulo-calor-scorm12.zip`, LMS simulado `prueba-scorm.html` y scripts `generar-datos.mjs` y `empaquetar-scorm.mjs`.
+  - Selector de tema Sistema / Claro / Oscuro.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added
@@ -26,5 +63,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.5.0]: https://github.com/dannlebeau/geopolis/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/dannlebeau/geopolis/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/dannlebeau/geopolis/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dannlebeau/geopolis/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/dannlebeau/geopolis/releases/tag/v0.1.1
