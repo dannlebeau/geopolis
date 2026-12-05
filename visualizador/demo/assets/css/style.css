@@ -38,16 +38,18 @@ body {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  transform: translateX(-100%);
-  transition: transform 0.28s ease;
+  /* Colapsa con margen negativo (no con transform): así deja de ocupar su ancho y el
+     mapa se estira a toda la pantalla. */
+  margin-left: -300px;
+  transition: margin-left 0.28s ease;
   z-index: 1000;
   border-right: 1px solid var(--border);
 }
 
-#sidebar.active { transform: translateX(0); }
+#sidebar.active { margin-left: 0; }
 
 .sidebar-header {
-  padding: 18px 16px 14px;
+  padding: 18px 16px 14px 60px; /* deja espacio al botón ☰ fijo arriba a la izquierda */
   background: linear-gradient(135deg, #050d1a, #0a1f14);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
@@ -485,3 +487,7 @@ body {
   border: 1px solid rgba(86,191,86,0.3);
   letter-spacing: 0.02em;
 }
+
+/* El botón ☰ es fijo arriba a la izquierda: el zoom de Leaflet baja para no quedar debajo
+   cuando el panel está colapsado. */
+.leaflet-top.leaflet-left { top: 46px; }

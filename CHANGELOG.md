@@ -12,5 +12,6 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - La comuna de la demo (Arica) usa ahora datos de OpenStreetMap guardados en `data/overpass/`, que se generan con `scripts/generar-cache.mjs`.
   - El resto de las comunas se consulta en vivo y prueba un servidor de respaldo (`maps.mail.ru`) si el principal falla.
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
+- Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
 [0.1.1]: https://github.com/dannlebeau/geopolis/releases/tag/v0.1.1

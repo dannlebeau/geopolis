@@ -794,6 +794,10 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
 document.getElementById('toggleSidebar').addEventListener('click', () => {
   document.getElementById('sidebar').classList.toggle('active');
 });
+// Al terminar de abrir/colapsar, Leaflet recalcula el tamaño para llenar el ancho nuevo.
+document.getElementById('sidebar').addEventListener('transitionend', (e) => {
+  if (e.propertyName === 'margin-left') map.invalidateSize();
+});
 
 // ── TOKEN + INIT ──────────────────────────────────────────────────────────────
 
