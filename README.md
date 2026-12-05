@@ -47,6 +47,19 @@ node scripts/generar-datos.mjs          # consulta Overpass; necesita internet
 node scripts/empaquetar-scorm.mjs       # después de cambiar cualquier archivo del curso
 ```
 
+## SIG Corporativo: visor y mesa de soporte (demo)
+
+`sig-corporativo/demo/` es estático y está enlazado desde `sig-corporativo.html`.
+
+- `index.html` y `assets/visor.js`: visor que consume a la vez ArcGIS REST (áreas protegidas del SBAP) y servicios OGC (WMS, OGC API Features). Depende de servicios públicos de terceros: si uno no responde, el registro de consultas lo muestra.
+- `mesa.html`, `assets/mesa.js` y `assets/horas-habiles.js`: mesa de soporte con bolsa de horas y plazos en horas hábiles. Los datos quedan en el navegador. Los feriados están en `horas-habiles.js` (2026-2027).
+
+Para probar el cálculo de horas hábiles (desde `sig-corporativo/demo`):
+
+```bash
+node scripts/probar-horas-habiles.cjs
+```
+
 ## Secciones
 
 | Sección | Descripción |

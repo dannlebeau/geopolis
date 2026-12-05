@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de soporte con bolsa de horas · Demo SIG Corporativo · Geopolis</title>
+    <meta name="description" content="Demo de Geopolis: mesa de soporte para plataformas SIG con bolsa de horas, plazos en horas hábiles por prioridad e informe mensual.">
+    <meta name="robots" content="noindex">
+    <script>
+        // Tema antes de pintar: Sistema (sin atributo), Claro u Oscuro.
+        (function () { try { var t = localStorage.getItem('geopolis-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assests/logo-geopolis.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/sig.css">
+</head>
+<body>
+
+<header class="cab">
+    <a class="cab-logo" href="../../sig-corporativo.html" title="Volver a SIG Corporativo">Geo<span>polis</span><small>SIG Corporativo</small></a>
+    <nav class="pestanas" aria-label="Partes del demo">
+        <a href="./"><i class="fas fa-layer-group"></i> Visor ArcGIS + OGC</a>
+        <a href="mesa.html" aria-current="page"><i class="fas fa-headset"></i> Mesa de soporte</a>
+    </nav>
+    <span class="cab-demo">Demo</span>
+    <button class="btn-icono" id="btnTema" type="button"><i class="fas fa-circle-half-stroke"></i></button>
+</header>
+
+<main class="mesa">
+    <div class="informe-imp">
+        <h1>Informe de horas y niveles de servicio</h1>
+        <p id="impPeriodo"></p>
+    </div>
+
+    <div class="mesa-cab">
+        <div class="no-imprimir">
+            <h1>Mesa de soporte</h1>
+            <p>Contrato de ejemplo: bolsa de 100 horas para mantener una plataforma SIG. Cada requerimiento tiene un plazo de respuesta y otro de solución según su prioridad, contados en horas hábiles.</p>
+        </div>
+        <div class="reloj" aria-live="off">
+            <span id="txtReloj">—</span><br>
+            <span id="txtHorario"></span>
+        </div>
+    </div>
+
+    <section class="kpis" aria-label="Resumen">
+        <div class="kpi">
+            <span>Horas consumidas</span>
+            <strong id="kpiConsumidas">—</strong>
+            <small id="kpiBolsa"></small>
+            <div class="barra" id="barraBolsa"><i></i></div>
+        </div>
+        <div class="kpi">
+            <span>Horas disponibles</span>
+            <strong id="kpiDisponibles">—</strong>
+            <small id="kpiProyeccion"></small>
+        </div>
+        <div class="kpi">
+            <span>Plazos cumplidos</span>
+            <strong id="kpiSla">—</strong>
+            <small id="kpiSlaDet"></small>
+        </div>
+        <div class="kpi">
+            <span>Requerimientos abiertos</span>
+            <strong id="kpiAbiertos">—</strong>
+            <small id="kpiAbiertosDet"></small>
+        </div>
+    </section>
+    <p class="aviso mal no-imprimir" id="avisoBolsa" hidden style="margin-bottom:1rem"></p>
+
+    <div class="mesa-grid">
+        <div>
+            <section class="tarjeta">
+                <h2><i class="fas fa-list-check"></i> Requerimientos
+                    <span class="acciones no-imprimir">
+                        <button class="btn chico" id="btnCsv" type="button"><i class="fas fa-file-csv"></i> Informe CSV</button>
+                        <button class="btn chico" id="btnImprimir" type="button"><i class="fas fa-print"></i> Imprimir informe</button>
+                    </span>
+                </h2>
+                <div class="tabla-caja">
+                    <table class="tabla" id="tablaReq">
+                        <thead><tr>
+                            <th scope="col">N°</th>
+                            <th scope="col">Requerimiento</th>
+                            <th scope="col">Prioridad</th>
+                            <th scope="col">Respuesta</th>
+                            <th scope="col">Solución</th>
+                            <th scope="col" class="num">Horas</th>
+                        </tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p class="vacio no-imprimir" style="margin-top:.6rem;font-size:.78rem">Toca un requerimiento para ver su historial, responderlo, registrar horas o cerrarlo.</p>
+            </section>
+
+            <section class="tarjeta">
+                <h2><i class="fas fa-stopwatch"></i> Niveles de servicio</h2>
+                <div class="tabla-caja">
+                    <table class="tabla sla-tabla">
+                        <thead><tr><th scope="col">Prioridad</th><th scope="col">Cuándo se usa</th><th scope="col">Primera respuesta</th><th scope="col">Solución</th></tr></thead>
+                        <tbody id="tablaSla"></tbody>
+                    </table>
+                </div>
+                <p style="font-size:.8rem;color:var(--muted);margin-top:.6rem">Los plazos corren solo en horario hábil: lunes a viernes de 09:00 a 18:00, sin feriados nacionales. Fuera de ese horario el reloj se detiene.</p>
+            </section>
+        </div>
+
+        <div class="no-imprimir">
+            <section class="tarjeta detalle" id="detalle" aria-live="polite">
+                <h2><i class="fas fa-circle-info"></i> Detalle</h2>
+                <p class="vacio">Elige un requerimiento de la lista.</p>
+            </section>
+
+            <section class="tarjeta">
+                <h2><i class="fas fa-plus"></i> Nuevo requerimiento</h2>
+                <form id="frmNuevo" novalidate>
+                    <div class="campo">
+                        <label for="nTitulo">Qué pasa o qué se necesita</label>
+                        <input type="text" id="nTitulo" maxlength="120" autocomplete="off">
+                    </div>
+                    <div class="fila-campos">
+                        <div class="campo">
+                            <label for="nPrioridad">Prioridad</label>
+                            <select id="nPrioridad"></select>
+                        </div>
+                        <div class="campo">
+                            <label for="nComponente">Componente</label>
+                            <select id="nComponente">
+                                <option>Visor web</option>
+                                <option>Servicios de mapas</option>
+                                <option>Geoprocesos</option>
+                                <option>Base de datos</option>
+                                <option>Integraciones</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="nDetalle">Detalle (opcional)</label>
+                        <textarea id="nDetalle" maxlength="1000"></textarea>
+                    </div>
+                    <p class="error" id="errNuevo" role="alert" hidden></p>
+                    <button class="btn primario" type="submit" id="btnNuevo"><i class="fas fa-paper-plane"></i> Ingresar</button>
+                </form>
+            </section>
+
+            <button class="btn chico" id="btnReiniciar" type="button"><i class="fas fa-rotate-left"></i> Volver a los datos de ejemplo</button>
+        </div>
+    </div>
+</main>
+
+<script src="assets/tema.js"></script>
+<script src="assets/horas-habiles.js"></script>
+<script src="assets/mesa.js"></script>
+</body>
+</html>
