@@ -14,7 +14,7 @@ Objetivo: que Geopolis ofrezca tres líneas de servicio fijas, cada una con su p
 ## Demos
 
 - [x] Academia: módulo de ejemplo en `academia/demo/` (PR aparte).
-- [ ] SIG Corporativo: visor ArcGIS REST + OGC y mesa de soporte con niveles de servicio.
+- [x] SIG Corporativo: visor ArcGIS REST + OGC y mesa de soporte con niveles de servicio, en `sig-corporativo/demo/` (PR aparte).
 - [ ] API de Mapas: playground de geocodificación, rutas y matriz.
 
 ## Pendiente del sitio
