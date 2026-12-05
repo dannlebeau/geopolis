@@ -20,6 +20,17 @@ geopolis/
         └── style.css
 ```
 
+## Visualizador de riesgo de incendio (demo)
+
+`visualizador/demo/` consulta OpenStreetMap por Overpass. Los servidores públicos de Overpass suelen saturarse (502/504), así que la comuna de la demo (Arica) usa datos guardados en `visualizador/demo/data/overpass/`. El resto de las comunas se consulta en vivo, con un servidor de respaldo.
+
+Para actualizar o agregar los datos guardados de una comuna (necesita internet):
+
+```bash
+cd visualizador/demo
+node scripts/generar-cache.mjs "Arica" "Arica y Parinacota"
+```
+
 ## Secciones
 
 | Sección | Descripción |
