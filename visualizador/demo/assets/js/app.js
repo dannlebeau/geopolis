@@ -61,13 +61,43 @@ const STREET = {
   },
 };
 
-const OVERPASS  = 'https://overpass-api.de/api/interpreter';
+// Servidores Overpass en orden de preferencia: si uno falla (502, 504, saturado) o no
+// devuelve JSON, se prueba el siguiente.
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+];
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 
 // Radios de cobertura para visualización
 const STATION_RADIUS_FOREST = [5000, 10000, 15000]; // metros (forestal)
 const STATION_RADIUS_URBAN  = [1000, 3000, 5000];   // metros (urbano)
 const HYDRANT_RADIUS        = 150;                  // metros
+
+// Datos guardados (data/overpass/<clave>.json, ver scripts/generar-cache.mjs): la comuna de
+// la demo no depende de que Overpass responda. Si no hay archivo, se consulta en vivo.
+async function consultarOverpass(query, clave) {
+  if (clave) {
+    try {
+      const guardado = await fetch(`data/overpass/${clave}.json`);
+      if (guardado.ok) return await guardado.json();
+    } catch (e) { /* sin datos guardados: se consulta en vivo */ }
+  }
+  let ultimoError;
+  for (const servidor of OVERPASS) {
+    try {
+      // La consulta va como formulario (data=…): enviada como texto crudo, los
+      // servidores responden 502/504.
+      const res = await fetch(servidor, { method: 'POST', body: new URLSearchParams({ data: query }) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      ultimoError = e;
+      console.warn(`Overpass ${servidor} falló (${e.message}); probando el siguiente`);
+    }
+  }
+  throw ultimoError;
+}
 
 // ── STATE ───────────────────────────────────────────────────────────────────
 
@@ -307,49 +337,21 @@ async function fetchForestData() {
   setStatus('Cargando vegetación y cuarteles...', 'loading');
   const { s, w, n, e } = currentBbox;
 
-  const areaQuery = `
-[out:json][timeout:35];
-area["name"="${currentComuna}"]["admin_level"="8"]["boundary"="administrative"]->.a;
-(
-  way["landuse"~"^(forest|orchard|vineyard|grass)$"](area.a);
-  way["natural"~"^(wood|scrub|heath|grassland)$"](area.a);
-  relation["landuse"~"^(forest)$"](area.a);
-  relation["natural"~"^(wood|scrub)$"](area.a);
-);
-out geom;`;
-
-  const bboxQuery = `
-[out:json][timeout:35];
-(
-  way["landuse"~"^(forest|orchard|vineyard|grass)$"](${s},${w},${n},${e});
-  way["natural"~"^(wood|scrub|heath|grassland)$"](${s},${w},${n},${e});
-);
-out geom;`;
-
-  // Cuarteles: bbox con margen para capturar los cercanos al límite comunal
-  const stationQuery = `
-[out:json][timeout:20];
-(
-  node["amenity"="fire_station"](${s - 0.05},${w - 0.05},${n + 0.05},${e + 0.05});
-  way["amenity"="fire_station"](${s - 0.05},${w - 0.05},${n + 0.05},${e + 0.05});
-);
-out center;`;
+  const q = Consultas.forestal(currentComuna, currentBbox);
 
   try {
-    const [vegRes, stRes] = await Promise.all([
-      fetch(OVERPASS, { method: 'POST', body: areaQuery }),
-      fetch(OVERPASS, { method: 'POST', body: stationQuery })
+    const [vegData, stData] = await Promise.all([
+      consultarOverpass(q.vegetacion, `${Consultas.slug(currentComuna)}-vegetacion`),
+      consultarOverpass(q.cuarteles, `${Consultas.slug(currentComuna)}-cuarteles`)
     ]);
 
-    let vegData = await vegRes.json();
     let vegElements = vegData.elements?.filter(el =>
       el.type === 'way' && el.geometry?.length >= 3
     ) || [];
 
     // Fallback a bbox si el área no devuelve datos
     if (!vegElements.length) {
-      const fb = await fetch(OVERPASS, { method: 'POST', body: bboxQuery });
-      const fbData = await fb.json();
+      const fbData = await consultarOverpass(q.vegetacionBbox, `${Consultas.slug(currentComuna)}-vegetacion-bbox`);
       vegElements = fbData.elements?.filter(el =>
         el.type === 'way' && el.geometry?.length >= 3
       ) || [];
@@ -357,7 +359,6 @@ out center;`;
 
     vegFeatures = vegElements.map(el => elementToGeoJSON(el)).filter(Boolean);
 
-    const stData = await stRes.json();
     forestStations = stData.elements.map(el => ({
       id:   el.id,
       lat:  el.lat ?? el.center?.lat,
@@ -516,35 +517,14 @@ async function fetchUrbanoData() {
   setStatus('Cargando hidrantes, calles y cuarteles...', 'loading');
   const { s, w, n, e } = currentBbox;
 
-  const areaQuery = `
-[out:json][timeout:35];
-area["name"="${currentComuna}"]["admin_level"="8"]["boundary"="administrative"]->.a;
-(
-  node["emergency"="fire_hydrant"](area.a);
-  way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|track|path|footway|cycleway|pedestrian|steps|living_street|road)$"](area.a);
-  node["amenity"="fire_station"](area.a);
-  way["amenity"="fire_station"](area.a);
-);
-out geom;`;
-
-  const bboxQuery = `
-[out:json][timeout:35];
-(
-  node["emergency"="fire_hydrant"](${s},${w},${n},${e});
-  way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|track|path|footway|cycleway|pedestrian|steps|living_street|road)$"](${s},${w},${n},${e});
-  node["amenity"="fire_station"](${s - 0.05},${w - 0.05},${n + 0.05},${e + 0.05});
-  way["amenity"="fire_station"](${s - 0.05},${w - 0.05},${n + 0.05},${e + 0.05});
-);
-out geom;`;
+  const q = Consultas.urbano(currentComuna, currentBbox);
 
   try {
-    let res  = await fetch(OVERPASS, { method: 'POST', body: areaQuery });
-    let data = await res.json();
+    let data = await consultarOverpass(q.urbano, `${Consultas.slug(currentComuna)}-urbano`);
 
     const hasData = data.elements?.some(el => el.tags?.highway);
     if (!hasData) {
-      res  = await fetch(OVERPASS, { method: 'POST', body: bboxQuery });
-      data = await res.json();
+      data = await consultarOverpass(q.urbanoBbox, `${Consultas.slug(currentComuna)}-urbano-bbox`);
     }
 
     const elements = data.elements || [];
