@@ -11,6 +11,12 @@ Objetivo: que Geopolis ofrezca tres líneas de servicio fijas, cada una con su p
 3. [ ] Prototipo de la API de mapas con datos de Chile (Photon o Pelias, Valhalla u OSRM, PMTiles).
    - Prueba: tasa de acierto de geocodificación sobre una muestra de direcciones reales, medida antes de ofrecer el servicio.
 
+## Demos
+
+- [x] Academia: módulo de ejemplo en `academia/demo/` (PR aparte).
+- [ ] SIG Corporativo: visor ArcGIS REST + OGC y mesa de soporte con niveles de servicio.
+- [ ] API de Mapas: playground de geocodificación, rutas y matriz.
+
 ## Pendiente del sitio
 
 - El sitio no tiene selector de tema Sistema / Claro / Oscuro (convención de webs). Queda para un cambio aparte que abarque todas las páginas.
