@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El calor en tu barrio · Demo Academia Geopolis</title>
+    <meta name="description" content="Módulo de ejemplo de la Academia Geopolis: curso e-learning sobre calor urbano con cápsula narrada, mapa del barrio, evaluaciones y certificado.">
+    <meta name="robots" content="noindex">
+    <script>
+        // Tema antes de pintar: Sistema (sin atributo), Claro u Oscuro.
+        (function () { try { var t = localStorage.getItem('geopolis-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assests/logo-geopolis.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="assets/curso.css">
+</head>
+<body>
+
+<header class="cab">
+    <button class="btn-icono btn-menu" id="btnMenu" aria-label="Abrir índice del módulo" aria-expanded="false" aria-controls="indice"><i class="fas fa-bars"></i></button>
+    <a class="cab-logo" href="../../academia.html" title="Volver a la Academia">Geo<span>polis</span><small>Academia</small></a>
+    <div class="cab-titulo">Módulo de ejemplo · El calor en tu barrio</div>
+    <div class="progreso" aria-hidden="true"><i id="barraProgreso"></i></div>
+    <span class="progreso-txt" id="txtProgreso">0 %</span>
+    <button class="btn-icono" id="btnTema" type="button"><i class="fas fa-circle-half-stroke"></i></button>
+</header>
+
+<div class="cuerpo">
+    <nav class="indice" id="indice" aria-label="Pasos del módulo">
+        <h2>Contenido</h2>
+        <ol id="listaPasos"></ol>
+    </nav>
+
+    <main id="contenido" tabindex="-1">
+
+        <!-- 1 · Introducción -->
+        <section class="paso" data-titulo="Bienvenida">
+            <span class="paso-num">Paso 1 · Introducción del módulo</span>
+            <h1>El calor en tu barrio</h1>
+            <p>Los veranos son cada vez más calurosos, pero el calor no golpea igual a todas las cuadras. En este módulo vas a entender <strong>por qué algunas calles arden más que otras</strong>, vas a mirar el mapa de tu comuna para encontrar tu refugio de sombra más cercano y vas a armar un <strong>plan de calor para tu casa</strong>.</p>
+            <div class="rejilla">
+                <div class="tarjeta"><h3><i class="fas fa-clock"></i> Duración</h3><p>Unos 45 minutos, a tu ritmo. Tu avance queda guardado.</p></div>
+                <div class="tarjeta"><h3><i class="fas fa-mobile-screen"></i> Dónde</h3><p>En el celular o en el computador.</p></div>
+                <div class="tarjeta"><h3><i class="fas fa-award"></i> Certificado</h3><p>Al aprobar la evaluación final con 70 % o más.</p></div>
+            </div>
+            <div class="aviso demo"><strong>Esto es un demo.</strong> Muestra cómo trabaja la Academia Geopolis. El mapa usa datos reales de áreas verdes de Independencia (OpenStreetMap); los nombres de vecinos y comentarios son de ejemplo.</div>
+        </section>
+
+        <!-- Diagnóstico -->
+        <section class="paso" data-titulo="Diagnóstico inicial">
+            <span class="paso-num">Antes de empezar · Sin nota</span>
+            <h1>¿Qué sabes hoy del calor?</h1>
+            <p>Cinco preguntas rápidas para saber de dónde partes. <strong>No llevan nota</strong>: responde lo que creas, sin buscar.</p>
+            <form class="quiz" data-quiz="diagnostico" data-min="0">
+                <fieldset data-correcta="b"><legend>1. Una "isla de calor" es…</legend>
+                    <label><input type="radio" name="d1" value="a"> Una zona del país donde nunca llueve</label>
+                    <label><input type="radio" name="d1" value="b"> Una parte de la ciudad que se mantiene más caliente que su entorno</label>
+                    <label><input type="radio" name="d1" value="c"> Un día de verano con más de 30 °C</label>
+                </fieldset>
+                <fieldset data-correcta="a"><legend>2. ¿Qué superficie se calienta más al sol de la tarde?</legend>
+                    <label><input type="radio" name="d2" value="a"> El asfalto</label>
+                    <label><input type="radio" name="d2" value="b"> El pasto regado</label>
+                    <label><input type="radio" name="d2" value="c"> La tierra bajo un árbol</label>
+                </fieldset>
+                <fieldset data-correcta="c"><legend>3. ¿Quiénes corren más riesgo en una ola de calor?</legend>
+                    <label><input type="radio" name="d3" value="a"> Solo quienes trabajan al aire libre</label>
+                    <label><input type="radio" name="d3" value="b"> Nadie, si toma agua</label>
+                    <label><input type="radio" name="d3" value="c"> Personas mayores, niños pequeños y personas con enfermedades crónicas</label>
+                </fieldset>
+                <fieldset data-correcta="b"><legend>4. Un árbol refresca la cuadra porque…</legend>
+                    <label><input type="radio" name="d4" value="a"> Atrae el viento</label>
+                    <label><input type="radio" name="d4" value="b"> Da sombra y evapora agua por sus hojas</label>
+                    <label><input type="radio" name="d4" value="c"> No la refresca, solo se ve bonito</label>
+                </fieldset>
+                <fieldset data-correcta="a"><legend>5. ¿Sabes dónde está el área verde más cercana a tu casa?</legend>
+                    <label><input type="radio" name="d5" value="a"> Sí, y sé llegar caminando</label>
+                    <label><input type="radio" name="d5" value="b"> Más o menos</label>
+                    <label><input type="radio" name="d5" value="c"> No</label>
+                </fieldset>
+                <button class="btn primario" type="submit"><i class="fas fa-paper-plane"></i> Enviar respuestas</button>
+                <p class="resultado" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- 2 · Objetivos (cápsula corta) -->
+        <section class="paso" data-titulo="Objetivos del módulo">
+            <span class="paso-num">Paso 2 · Objetivos de aprendizaje</span>
+            <h1>Lo que vas a lograr</h1>
+            <p>Mira esta cápsula de un minuto. Tiene voz y subtítulos; puedes pausarla cuando quieras.</p>
+            <div class="capsula" data-capsula="objetivos"></div>
+        </section>
+
+        <!-- 3 · Competencias -->
+        <section class="paso" data-titulo="Competencias a desarrollar">
+            <span class="paso-num">Paso 3 · Competencias</span>
+            <h1>Qué vas a saber hacer</h1>
+            <div class="rejilla">
+                <div class="tarjeta"><h3><i class="fas fa-magnifying-glass"></i> Reconocer</h3><p>Identificar en tu barrio las calles y lugares que acumulan más calor.</p></div>
+                <div class="tarjeta"><h3><i class="fas fa-map-location-dot"></i> Ubicar</h3><p>Encontrar en un mapa tu refugio de sombra más cercano y cuánto se tarda en llegar.</p></div>
+                <div class="tarjeta"><h3><i class="fas fa-house-circle-check"></i> Preparar</h3><p>Armar un plan de calor para tu casa, pensando en quienes corren más riesgo.</p></div>
+                <div class="tarjeta"><h3><i class="fas fa-people-group"></i> Proponer</h3><p>Plantear al municipio una mejora concreta para tu cuadra.</p></div>
+            </div>
+        </section>
+
+        <!-- 4 · Cápsula principal -->
+        <section class="paso" data-titulo="Cápsula: ¿por qué algunas cuadras arden más?">
+            <span class="paso-num">Paso 4 · Cápsula</span>
+            <h1>¿Por qué algunas cuadras arden más?</h1>
+            <p>Unos dos minutos. Si tu dispositivo no tiene voz en español, los subtítulos avanzan solos.</p>
+            <div class="capsula" data-capsula="calor"></div>
+            <div class="aviso">En el curso real, las cápsulas son videos producidos con locución de alta fidelidad. Aquí la voz es la de tu propio navegador, para que el demo funcione sin descargas.</div>
+        </section>
+
+        <!-- 5 · Texto descargable -->
+        <section class="paso" data-titulo="Lectura complementaria">
+            <span class="paso-num">Paso 5 · Texto complementario descargable</span>
+            <h1>Ficha: el calor y tu salud</h1>
+            <p>Una ficha de dos páginas para leer con calma, imprimir o compartir por WhatsApp. Resume las señales de alerta y qué hacer en una ola de calor.</p>
+            <a class="btn primario" href="ficha.html" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i> Abrir la ficha (se puede guardar en PDF)</a>
+        </section>
+
+        <!-- 6 · Infografía -->
+        <section class="paso" data-titulo="Infografía: el calor según la superficie">
+            <span class="paso-num">Paso 6 · Infografía</span>
+            <h1>Lo que pisas cambia el calor que sientes</h1>
+            <p>A la misma hora y con el mismo sol, las superficies no se calientan igual. Esta comparación es cualitativa: muestra el orden, no grados exactos.</p>
+            <div class="tarjeta info" role="img" aria-label="Del más caliente al más fresco: asfalto oscuro, hormigón, pasto seco, sombra de árbol">
+                <div class="info-fila"><span><i class="fas fa-road"></i> Asfalto oscuro</span><div class="info-barra calor-4" style="width:100%">Muy caliente</div></div>
+                <div class="info-fila"><span><i class="fas fa-building"></i> Hormigón</span><div class="info-barra calor-3" style="width:82%">Caliente</div></div>
+                <div class="info-fila"><span><i class="fas fa-wheat-awn"></i> Pasto seco</span><div class="info-barra calor-2" style="width:62%">Tibio</div></div>
+                <div class="info-fila"><span><i class="fas fa-tree"></i> Sombra de árbol</span><div class="info-barra calor-1" style="width:40%">Fresco</div></div>
+                <div class="escala-txt"><span>más fresco</span><span>más caliente →</span></div>
+            </div>
+            <div class="rejilla">
+                <div class="tarjeta"><h3><i class="fas fa-sun"></i> Absorben</h3><p>Las superficies oscuras guardan el calor del día.</p></div>
+                <div class="tarjeta"><h3><i class="fas fa-moon"></i> Devuelven</h3><p>De noche lo sueltan: por eso hay barrios donde la noche no refresca.</p></div>
+                <div class="tarjeta"><h3><i class="fas fa-leaf"></i> Enfrían</h3><p>Los árboles dan sombra y evaporan agua: funcionan como un aire acondicionado natural.</p></div>
+            </div>
+        </section>
+
+        <!-- 7 · Caso práctico -->
+        <section class="paso" data-titulo="Caso práctico: la cuadra de doña Rosa">
+            <span class="paso-num">Paso 7 · Caso práctico</span>
+            <h1>La cuadra de doña Rosa</h1>
+            <div class="tarjeta">
+                <p>Doña Rosa tiene 78 años y vive sola en un segundo piso. Su calle no tiene árboles y la plaza más cercana queda a doce cuadras. En la última ola de calor pasó tres días sin salir, con las ventanas cerradas para que "no entrara el calor".</p>
+                <p>Su vecino Matías, de la junta de vecinos, se enteró por casualidad de que se había sentido mareada.</p>
+            </div>
+            <h2>Para pensar</h2>
+            <ul>
+                <li>¿Qué hizo bien doña Rosa y qué podría haber hecho distinto?</li>
+                <li>¿Qué podría hacer la junta de vecinos antes de la próxima ola de calor?</li>
+                <li>¿Hay alguien como doña Rosa en tu cuadra?</li>
+            </ul>
+            <div class="aviso"><strong>Idea clave:</strong> cerrar las ventanas de día ayuda, pero hay que ventilar cuando refresca, de noche o temprano. Y el aislamiento es un riesgo en sí mismo: alguien tiene que preguntar cómo está.</div>
+        </section>
+
+        <!-- Quiz formativo -->
+        <section class="paso" data-titulo="Quiz: repasemos">
+            <span class="paso-num">Evaluación formativa · 60 % para seguir</span>
+            <h1>Repasemos</h1>
+            <p>Cinco preguntas. Con 3 correctas o más se abre la segunda parte del módulo. Puedes intentarlo las veces que quieras.</p>
+            <form class="quiz" data-quiz="formativo" data-min="60">
+                <fieldset data-correcta="c" data-explica="El asfalto y el hormigón guardan el calor y lo devuelven de noche."><legend>1. ¿Por qué hay barrios donde la noche no refresca?</legend>
+                    <label><input type="radio" name="f1" value="a"> Porque no corre viento</label>
+                    <label><input type="radio" name="f1" value="b"> Porque hay más autos de noche</label>
+                    <label><input type="radio" name="f1" value="c"> Porque el asfalto y el hormigón sueltan el calor que guardaron de día</label>
+                </fieldset>
+                <fieldset data-correcta="b" data-explica="Sombra más evaporación de agua por las hojas."><legend>2. ¿Qué hace un árbol para enfriar la calle?</legend>
+                    <label><input type="radio" name="f2" value="a"> Bloquea el viento caliente</label>
+                    <label><input type="radio" name="f2" value="b"> Da sombra y evapora agua</label>
+                    <label><input type="radio" name="f2" value="c"> Nada, solo da sombra a quien está debajo</label>
+                </fieldset>
+                <fieldset data-correcta="a" data-explica="Cerrar de día y ventilar cuando afuera está más fresco que adentro."><legend>3. En una ola de calor, las ventanas conviene…</legend>
+                    <label><input type="radio" name="f3" value="a"> Cerrarlas de día y abrirlas cuando refresca</label>
+                    <label><input type="radio" name="f3" value="b"> Tenerlas siempre abiertas</label>
+                    <label><input type="radio" name="f3" value="c"> Tenerlas siempre cerradas</label>
+                </fieldset>
+                <fieldset data-correcta="c" data-explica="El aislamiento hace que nadie note a tiempo los síntomas."><legend>4. Lo más riesgoso del caso de doña Rosa era…</legend>
+                    <label><input type="radio" name="f4" value="a"> Vivir en un segundo piso</label>
+                    <label><input type="radio" name="f4" value="b"> No tener aire acondicionado</label>
+                    <label><input type="radio" name="f4" value="c"> Estar sola y sin que nadie supiera cómo estaba</label>
+                </fieldset>
+                <fieldset data-correcta="b" data-explica="Las superficies oscuras son las que más calor acumulan."><legend>5. ¿Cuál de estas superficies se calienta más?</legend>
+                    <label><input type="radio" name="f5" value="a"> Pasto seco</label>
+                    <label><input type="radio" name="f5" value="b"> Asfalto oscuro</label>
+                    <label><input type="radio" name="f5" value="c"> Tierra a la sombra</label>
+                </fieldset>
+                <button class="btn primario" type="submit"><i class="fas fa-check"></i> Revisar</button>
+                <p class="resultado" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- 8 · Actividad práctica: mapa -->
+        <section class="paso" data-titulo="Actividad: tu refugio de sombra" data-requiere="formativo">
+            <span class="paso-num">Paso 8 · Actividad práctica</span>
+            <h1>¿Dónde está tu refugio de sombra?</h1>
+            <p>El mapa muestra Independencia en cuadros de 100 metros, coloreados según la distancia al área verde pública más cercana (parques, plazas y juegos infantiles). <strong>Toca el mapa donde vives o trabajas</strong> para ver tu refugio más cercano.</p>
+            <div class="mapa" id="mapaRefugio" role="application" aria-label="Mapa de distancia a áreas verdes en Independencia"></div>
+            <div class="leyenda" id="leyendaMapa"></div>
+            <div class="tarjeta mapa-resp" id="respuestaMapa" aria-live="polite">Toca un punto del mapa.</div>
+            <p style="font-size:.85rem">Distancia en línea recta al borde del área verde; caminando siempre es algo más. Fuente: © colaboradores de OpenStreetMap. Un área verde que falte en OpenStreetMap no aparece en el mapa.</p>
+        </section>
+
+        <!-- 9 · Ejercicio aplicado -->
+        <section class="paso" data-titulo="Ejercicio: tu plan de calor" data-requiere="formativo">
+            <span class="paso-num">Paso 9 · Ejercicio aplicado</span>
+            <h1>Arma el plan de calor de tu casa</h1>
+            <p>Marca lo que ya haces o puedes hacer. Al final se arma tu plan, listo para imprimir o pegar en el refrigerador.</p>
+            <div class="tarjeta checks" id="checksPlan">
+                <h2 style="margin-top:0">Antes del verano</h2>
+                <label><input type="checkbox" data-plan="Tener a mano el número de un vecino o familiar que pueda venir rápido"> Anotar a quién llamar si alguien se siente mal</label>
+                <label><input type="checkbox" data-plan="Poner cortinas claras o toldos en las ventanas que dan al sol de la tarde"> Sombrear las ventanas que reciben sol de la tarde</label>
+                <label><input type="checkbox" data-plan="Ubicar el área verde o el lugar fresco más cercano y cómo llegar"> Ubicar mi refugio de sombra (lo viste en el mapa)</label>
+                <h2>Durante una ola de calor</h2>
+                <label><input type="checkbox" data-plan="Tomar agua aunque no haya sed, sobre todo las personas mayores"> Tomar agua aunque no haya sed</label>
+                <label><input type="checkbox" data-plan="Evitar salir y hacer esfuerzos en las horas de más calor"> Evitar el sol y los esfuerzos en las horas de más calor</label>
+                <label><input type="checkbox" data-plan="Cerrar ventanas y cortinas de día; ventilar de noche o temprano"> Cerrar de día y ventilar cuando refresca</label>
+                <label><input type="checkbox" data-plan="Llamar o visitar a diario a una persona mayor que viva sola"> Preguntar a diario por un vecino o vecina que viva sola</label>
+            </div>
+            <button class="btn primario" type="button" id="btnPlan"><i class="fas fa-list-check"></i> Armar mi plan</button>
+            <div class="tarjeta" id="miPlan" hidden></div>
+        </section>
+
+        <!-- 10 · Foro -->
+        <section class="paso" data-titulo="Foro reflexivo" data-requiere="formativo">
+            <span class="paso-num">Paso 10 · Foro reflexivo</span>
+            <h1>Conversemos</h1>
+            <p><strong>Pregunta del foro:</strong> ¿Qué lugar de tu barrio es el más caluroso y qué lo haría más fresco?</p>
+            <div id="foro">
+                <div class="post"><b>Carolina M.</b><small>vecina · ejemplo</small><p>El paradero frente al consultorio. No tiene techo ni árboles y la gente espera ahí al sol.</p></div>
+                <div class="post"><b>Jorge P.</b><small>vecino · ejemplo</small><p>La multicancha de la villa: pura losa. Con unos árboles en el borde se podría usar en la tarde.</p></div>
+            </div>
+            <label for="txtForo" class="paso-num">Tu respuesta</label>
+            <textarea id="txtForo" maxlength="600" placeholder="Escribe aquí…"></textarea>
+            <button class="btn primario" type="button" id="btnForo" style="margin-top:.6rem"><i class="fas fa-comment"></i> Publicar</button>
+            <p class="aviso demo" style="margin-top:1rem">En el demo tu respuesta queda solo en este navegador. En el curso real, el foro funciona en la plataforma y lo modera un tutor.</p>
+        </section>
+
+        <!-- 11 · Análisis de caso -->
+        <section class="paso" data-titulo="Análisis de caso: los números de la comuna" data-requiere="formativo">
+            <span class="paso-num">Paso 11 · Análisis de caso</span>
+            <h1>¿Qué tan lejos está la sombra en Independencia?</h1>
+            <p>Con los mismos datos del mapa, estos son los números de la comuna:</p>
+            <div class="rejilla" id="cifras"></div>
+            <h2>Analiza</h2>
+            <ul>
+                <li>Una persona mayor camina más lento: 300 metros pueden ser 6 a 8 minutos al sol. ¿Es razonable ese trayecto en la hora de más calor?</li>
+                <li>Si el municipio pudiera crear tres plazas nuevas, ¿dónde las pondrías? Vuelve al mapa y busca las zonas rojas.</li>
+                <li>¿Qué otras cosas, aparte de un parque, pueden servir de refugio? (Piensa en edificios públicos con sombra o aire acondicionado.)</li>
+            </ul>
+        </section>
+
+        <!-- 12 · Trabajo breve -->
+        <section class="paso" data-titulo="Trabajo breve: tu propuesta" data-requiere="formativo">
+            <span class="paso-num">Paso 12 · Trabajo breve</span>
+            <h1>Tu propuesta para la cuadra</h1>
+            <p>Escribe en pocas líneas una mejora concreta para tu cuadra o tu villa: qué, dónde y por qué. Por ejemplo: "Plantar árboles nativos en la vereda norte del pasaje X, porque ahí esperan los niños del colegio".</p>
+            <textarea id="txtTrabajo" maxlength="1200" placeholder="Mi propuesta es…"></textarea>
+            <div class="contador"><span id="cuentaTrabajo">0</span> / mínimo 120 caracteres</div>
+            <button class="btn primario" type="button" id="btnTrabajo" disabled><i class="fas fa-floppy-disk"></i> Entregar</button>
+            <p class="resultado" id="resTrabajo" aria-live="polite"></p>
+        </section>
+
+        <!-- Evaluación final -->
+        <section class="paso" data-titulo="Evaluación final" data-requiere="formativo">
+            <span class="paso-num">Evaluación final · 70 % para certificar</span>
+            <h1>Evaluación final</h1>
+            <p>Seis preguntas sobre todo el módulo. Necesitas 5 correctas para obtener el certificado.</p>
+            <form class="quiz" data-quiz="final" data-min="70">
+                <fieldset data-correcta="b"><legend>1. Una isla de calor urbana es…</legend>
+                    <label><input type="radio" name="e1" value="a"> Un barrio donde hace calor solo en verano</label>
+                    <label><input type="radio" name="e1" value="b"> Una zona de la ciudad que se mantiene más caliente que su entorno</label>
+                    <label><input type="radio" name="e1" value="c"> Un parque sin árboles</label>
+                </fieldset>
+                <fieldset data-correcta="a"><legend>2. ¿Qué reduce más el calor en una calle?</legend>
+                    <label><input type="radio" name="e2" value="a"> Árboles que den sombra</label>
+                    <label><input type="radio" name="e2" value="b"> Pavimentar la vereda</label>
+                    <label><input type="radio" name="e2" value="c"> Pintar las rejas de negro</label>
+                </fieldset>
+                <fieldset data-correcta="c"><legend>3. En el mapa de Independencia, un cuadro rojo significa…</legend>
+                    <label><input type="radio" name="e3" value="a"> Que ahí hace más de 35 °C</label>
+                    <label><input type="radio" name="e3" value="b"> Que ahí hubo un incendio</label>
+                    <label><input type="radio" name="e3" value="c"> Que el área verde pública más cercana está lejos</label>
+                </fieldset>
+                <fieldset data-correcta="b"><legend>4. Durante una ola de calor, una persona mayor debería…</legend>
+                    <label><input type="radio" name="e4" value="a"> Tomar agua solo cuando tenga sed</label>
+                    <label><input type="radio" name="e4" value="b"> Tomar agua aunque no tenga sed y evitar las horas de más calor</label>
+                    <label><input type="radio" name="e4" value="c"> Salir a caminar al mediodía para acostumbrarse</label>
+                </fieldset>
+                <fieldset data-correcta="a"><legend>5. ¿Qué puede hacer una junta de vecinos antes de una ola de calor?</legend>
+                    <label><input type="radio" name="e5" value="a"> Hacer una lista de vecinos que viven solos y turnarse para llamarlos</label>
+                    <label><input type="radio" name="e5" value="b"> Nada, es tarea del municipio</label>
+                    <label><input type="radio" name="e5" value="c"> Cortar los árboles para que corra el viento</label>
+                </fieldset>
+                <fieldset data-correcta="c"><legend>6. ¿Por qué el calor afecta más a algunos barrios?</legend>
+                    <label><input type="radio" name="e6" value="a"> Por mala suerte</label>
+                    <label><input type="radio" name="e6" value="b"> Porque sus vecinos no se cuidan</label>
+                    <label><input type="radio" name="e6" value="c"> Porque tienen menos árboles y áreas verdes y más superficies que acumulan calor</label>
+                </fieldset>
+                <button class="btn primario" type="submit"><i class="fas fa-flag-checkered"></i> Entregar evaluación</button>
+                <p class="resultado" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Certificado -->
+        <section class="paso" data-titulo="Certificado" data-requiere="final">
+            <span class="paso-num">Cierre</span>
+            <h1>¡Aprobaste el módulo!</h1>
+            <p>Escribe tu nombre como quieres que aparezca y descarga tu certificado.</p>
+            <label for="txtNombre" class="paso-num">Nombre completo</label>
+            <input type="text" id="txtNombre" maxlength="60" autocomplete="name" placeholder="Ej.: Rosa Elena Pérez">
+            <canvas id="certCanvas" width="1600" height="1130" aria-label="Vista previa del certificado"></canvas>
+            <button class="btn primario" type="button" id="btnCert" disabled><i class="fas fa-download"></i> Descargar certificado (PNG)</button>
+            <p class="aviso demo" style="margin-top:1rem">Certificado de demostración, sin validez oficial. En un curso real lo emite la plataforma de la institución con su firma y un código verificable.</p>
+        </section>
+
+    </main>
+</div>
+
+<div class="nav-pasos">
+    <button class="btn" type="button" id="btnAnterior"><i class="fas fa-arrow-left"></i> Anterior</button>
+    <button class="btn primario" type="button" id="btnSiguiente">Siguiente <i class="fas fa-arrow-right"></i></button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/scorm.js"></script>
+<script src="assets/capsulas.js"></script>
+<script src="assets/curso.js"></script>
+</body>
+</html>
