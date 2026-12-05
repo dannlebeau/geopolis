@@ -4,6 +4,20 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-05
+
+### Added
+
+- Demo de la API de Mapas en `api-mapas/demo/`, enlazado desde `api-mapas.html` con el botón "Abrir el playground".
+  - Mapa base con teselas vectoriales (MapLibre y OpenFreeMap), con estilo claro, oscuro o a color, y descarga como imagen.
+  - Autocompletado y geocodificación de direcciones de Chile (Photon), con el nivel de precisión de cada resultado: número de casa, calle, lugar o zona.
+  - Geocodificación inversa al tocar el mapa y zona horaria oficial del punto, con las zonas propias de Magallanes y Rapa Nui.
+  - Rutas en auto, a pie y en bicicleta, con puntos arrastrables, y matriz de tiempos y distancias de hasta 6 puntos (OSRM de FOSSGIS).
+  - Cada respuesta se ve en formato abierto y en formato compatible con las APIs comerciales de geocodificación, rutas, matriz, autocompletado y zona horaria.
+  - Contador de las llamadas de la sesión por tipo de servicio.
+  - Prueba de las conversiones de formato: `node scripts/probar-formatos.cjs`.
+  - Selector de tema Sistema / Claro / Oscuro.
+
 ## [0.4.0] - 2026-12-05
 
 ### Added
@@ -49,6 +63,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.5.0]: https://github.com/dannlebeau/geopolis/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/dannlebeau/geopolis/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/dannlebeau/geopolis/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dannlebeau/geopolis/compare/v0.1.1...v0.2.0
