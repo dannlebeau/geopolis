@@ -60,6 +60,19 @@ Para probar el cálculo de horas hábiles (desde `sig-corporativo/demo`):
 node scripts/probar-horas-habiles.cjs
 ```
 
+## API de Mapas: playground (demo)
+
+`api-mapas/demo/` es estático y está enlazado desde `api-mapas.html`.
+
+- `index.html` y `assets/playground.js`: mapa base, autocompletado, geocodificación directa e inversa, zona horaria, rutas y matriz. Usa los servidores públicos de prueba de Photon, OSRM (FOSSGIS) y OpenFreeMap, que no son para producción.
+- `assets/formatos.js`: convierte las respuestas abiertas al formato compatible con las APIs comerciales.
+
+Para probar las conversiones (desde `api-mapas/demo`, sin red):
+
+```bash
+node scripts/probar-formatos.cjs
+```
+
 ## Secciones
 
 | Sección | Descripción |
