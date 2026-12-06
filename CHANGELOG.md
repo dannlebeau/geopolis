@@ -4,6 +4,16 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.5.1] - 2026-12-06
+
+### Changed
+
+- Brochure en PDF actualizado con los servicios del sitio:
+  - Catastro de Arbolado Urbano entre los servicios especializados, en lugar de la Plataforma Geoespacial Web.
+  - Grupo "Plataformas y formación": Geoportal SITIC, Academia Geopolis, API de Mapas y SIG Corporativo.
+  - Sección "Pruébalo en línea" con los cuatro demos públicos y sus enlaces, que en el PDF se pueden abrir.
+- El brochure ahora tiene su fuente en `assests/brochure/brochure.html`, con las instrucciones para regenerarlo en el README.
+
 ## [0.5.0] - 2026-12-05
 
 ### Added
@@ -63,6 +73,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.5.1]: https://github.com/dannlebeau/geopolis/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/dannlebeau/geopolis/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/dannlebeau/geopolis/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/dannlebeau/geopolis/compare/v0.2.0...v0.3.0

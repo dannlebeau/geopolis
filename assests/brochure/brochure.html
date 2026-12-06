@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Brochure Geopolis Consultores</title>
+<!--
+  Fuente del brochure en PDF (assests/brochure-geopolis.pdf).
+  Es un documento para imprimir, no una página del sitio: tamaño A4, dos páginas.
+  Para regenerar el PDF, ver la sección "Brochure" del README.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --verde: #2f9e3a;
+    --verde-claro: #56bf56;
+    --verde-fondo: #eef7ee;
+    --tinta: #0b1220;
+    --texto: #4a5568;
+    --suave: #64748b;
+    --borde: #e3e8ef;
+    --tarjeta: #f8fafc;
+    --oscuro: #070e1c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Inter', sans-serif; color: var(--texto); font-size: 9.2pt; line-height: 1.5; }
+  h1, h2, h3, .num, .marca { font-family: 'Space Grotesk', sans-serif; color: var(--tinta); }
+
+  .pagina {
+    width: 210mm; height: 297mm; padding: 15mm 15mm 12mm;
+    display: flex; flex-direction: column; page-break-after: always; overflow: hidden;
+  }
+  .pagina:last-child { page-break-after: auto; }
+
+  /* Encabezado y pie */
+  .cabecera { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6mm; border-bottom: 2px solid var(--tinta); }
+  .marca { display: flex; align-items: center; gap: 3mm; font-size: 15pt; font-weight: 600; }
+  .marca svg { width: 9mm; height: 9mm; }
+  .marca em { font-style: normal; color: var(--verde); }
+  .lema { font-size: 7.5pt; font-weight: 600; letter-spacing: .06em; color: var(--suave); }
+  .pie { margin-top: auto; padding-top: 4mm; border-top: 1px solid var(--borde); display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--suave); }
+  .pie strong { color: var(--tinta); font-weight: 600; }
+
+  /* Títulos */
+  h1 { font-size: 21pt; line-height: 1.15; font-weight: 700; margin-top: 6mm; }
+  h1 em, h2 em { font-style: normal; color: var(--verde); }
+  .bajada { margin-top: 2.5mm; font-size: 10pt; color: var(--suave); max-width: 172mm; }
+  .seccion { margin-top: 6mm; margin-bottom: 3mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--verde); }
+
+  /* Cifras */
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 5mm; }
+  .cifra { border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 3mm; padding: 3.5mm 2mm; text-align: center; }
+  .num { font-size: 16pt; font-weight: 700; color: var(--verde); line-height: 1.1; }
+  .cifra p { font-size: 7.8pt; color: var(--suave); margin-top: 1mm; }
+
+  /* Tarjetas de servicio */
+  .grilla { display: grid; gap: 3.5mm; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .tarjeta { border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 3mm; padding: 3.5mm 4mm; }
+  .tarjeta h3 { font-size: 10pt; font-weight: 600; margin-bottom: 1.2mm; line-height: 1.25; }
+  .tarjeta p { font-size: 8pt; line-height: 1.45; }
+  .ley { font-size: 6.8pt; font-weight: 600; color: var(--verde); margin-bottom: 1mm; }
+  .tarjeta.nueva { background: #fff; border-color: #cfe7cf; }
+  .demo { display: inline-block; margin-top: 1.8mm; font-size: 7pt; font-weight: 600; color: var(--verde); }
+
+  /* Equipo */
+  .equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 5mm; }
+  .persona { border: 1px solid var(--borde); border-radius: 3mm; padding: 4.5mm 4mm; text-align: center; }
+  .avatar { width: 12mm; height: 12mm; border-radius: 50%; border: 1.2px solid var(--verde); background: var(--verde-fondo); color: var(--verde); font: 600 9pt 'Space Grotesk', sans-serif; display: flex; align-items: center; justify-content: center; margin: 0 auto 3mm; }
+  .persona h3 { font-size: 10pt; font-weight: 600; }
+  .rol { font-size: 7.8pt; font-weight: 600; color: var(--verde); margin: 1mm 0 2mm; line-height: 1.35; }
+  .persona p { font-size: 7.8pt; line-height: 1.45; }
+
+  /* Demos */
+  .demos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5mm; }
+  .demos .tarjeta { background: #fff; }
+  .etiqueta { display: inline-block; font-size: 6.8pt; font-weight: 600; color: var(--verde); background: var(--verde-fondo); border-radius: 10mm; padding: .6mm 2.5mm; margin-bottom: 1.5mm; }
+  .url { display: block; text-decoration: none; margin-top: 1.5mm; font-size: 7.8pt; font-weight: 600; color: var(--tinta); }
+
+  /* Contacto */
+  .contacto { margin-top: 6mm; background: var(--oscuro); color: #c3cede; border-radius: 4mm; padding: 8mm 9mm; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8mm; align-items: center; }
+  .contacto h2 { color: #fff; font-size: 15pt; line-height: 1.2; }
+  .contacto h2 em { color: var(--verde-claro); }
+  .contacto p { margin-top: 2.5mm; font-size: 8.6pt; }
+  .dato { margin-bottom: 3mm; }
+  .dato:last-child { margin-bottom: 0; }
+  .dato span { display: block; font-size: 6.8pt; font-weight: 600; letter-spacing: .1em; color: var(--verde-claro); }
+  .dato b { font-weight: 500; color: #fff; font-size: 9pt; }
+  .copy { text-align: center; font-size: 7.5pt; color: var(--suave); margin-top: auto; padding-top: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ Página 1: servicios ══════════ -->
+<section class="pagina">
+  <header class="cabecera">
+    <div class="marca">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="#2f9e3a" stroke-width="1.5"/>
+        <path d="M6,20 Q20,14 34,20" stroke="#2f9e3a" stroke-width=".8" opacity=".45"/>
+        <path d="M20,4 Q24.5,20 20,36" stroke="#2f9e3a" stroke-width=".8" opacity=".45"/>
+        <circle cx="20" cy="20" r="2.8" fill="#2f9e3a"/>
+      </svg>
+      <span>Geo<em>polis</em> Consultores</span>
+    </div>
+    <div class="lema">GEOGRAFÍA · TERRITORIO · TECNOLOGÍA</div>
+  </header>
+
+  <h1>Transformamos datos<br><em>en decisiones territoriales</em></h1>
+  <p class="bajada">Consultoría territorial, ambiental y de riesgos. Apoyamos a municipios, gobiernos regionales y privados con SIG, estudios ambientales, plataformas geoespaciales web y formación.</p>
+
+  <div class="cifras">
+    <div class="cifra"><div class="num">20+</div><p>Años de experiencia acumulada</p></div>
+    <div class="cifra"><div class="num">6</div><p>Áreas de especialización</p></div>
+    <div class="cifra"><div class="num">6+</div><p>Regiones donde hemos operado</p></div>
+    <div class="cifra"><div class="num">100%</div><p>Comprometidos con el territorio</p></div>
+  </div>
+
+  <div class="seccion">Servicios especializados</div>
+  <div class="grilla g3">
+    <div class="tarjeta">
+      <h3>Formulación de Proyectos</h3>
+      <p>Formulación y evaluación de proyectos sociales y privados con enfoque territorial. Estudios de preinversión y propuestas para financiamiento público y privado.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="ley">Ley 21.455 · Cambio Climático</div>
+      <h3>PACCC</h3>
+      <p>Plan de Acción Climática Comunal. Diagnóstico de vulnerabilidades y hoja de ruta comunal de mitigación y adaptación.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="ley">Ley 21.364 · SNPRD</div>
+      <h3>PRRD</h3>
+      <p>Plan de Reducción del Riesgo de Desastres. Zonificación de amenazas, vulnerabilidad territorial y medidas de reducción del riesgo.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="ley">Ley 21.364 · SNPRD</div>
+      <h3>PCE</h3>
+      <p>Plan Comunal de Emergencias. Protocolos de respuesta, identificación de recursos y zonificación de áreas seguras.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="ley">LGUC DFL-458 · Ley 21.450</div>
+      <h3>Ordenamiento Territorial</h3>
+      <p>Instrumentos de Planificación Territorial: Planes Reguladores Comunales, Seccionales y capacidad de acogida.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="ley">Ley 19.300 · Medio Ambiente</div>
+      <h3>DIA / EIA</h3>
+      <p>Declaraciones e Informes de Impacto Ambiental para el Sistema de Evaluación Ambiental (SEA).</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Catastro de Arbolado Urbano</h3>
+      <p>Identificación, medición y diagnóstico del arbolado en espacio público, con visión computacional para reducir el tiempo de terreno.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>SIG &amp; Cartografía Digital</h3>
+      <p>Análisis espacial, cartografía temática y bases de datos geográficas para la toma de decisiones territoriales.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Teledetección &amp; Drones</h3>
+      <p>Imágenes satelitales y vuelos con drones para monitoreo ambiental, ortomosaicos y modelos digitales de terreno.</p>
+    </div>
+  </div>
+
+  <div class="seccion">Plataformas y formación</div>
+  <div class="grilla g4">
+    <div class="tarjeta nueva">
+      <h3>Geoportal SITIC</h3>
+      <p>Nuestro geoportal para explorar, analizar y compartir capas geográficas. Desarrollo a medida de plataformas SIG web.</p>
+    </div>
+    <div class="tarjeta nueva">
+      <h3>Academia Geopolis</h3>
+      <p>Cursos e-learning sobre territorio, clima y riesgo, con mapas del propio barrio, accesibles y en SCORM para tu plataforma.</p>
+    </div>
+    <div class="tarjeta nueva">
+      <h3>API de Mapas Geopolis</h3>
+      <p>Mapas base, geocodificación, autocompletado y rutas con datos de Chile, sobre software abierto y a costo fijo.</p>
+    </div>
+    <div class="tarjeta nueva">
+      <h3>SIG Corporativo</h3>
+      <p>Desarrollo y soporte de plataformas SIG sobre ArcGIS Enterprise o PostGIS, GeoServer y QGIS, con bolsa de horas.</p>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <div><strong>Geopolis Consultores</strong> — Consultoría geoespacial para Chile y Latinoamérica</div>
+    <div>www.geopolis.cl</div>
+  </footer>
+</section>
+
+<!-- ══════════ Página 2: equipo, demos y contacto ══════════ -->
+<section class="pagina">
+  <header class="cabecera">
+    <div class="marca">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="#2f9e3a" stroke-width="1.5"/>
+        <path d="M6,20 Q20,14 34,20" stroke="#2f9e3a" stroke-width=".8" opacity=".45"/>
+        <path d="M20,4 Q24.5,20 20,36" stroke="#2f9e3a" stroke-width=".8" opacity=".45"/>
+        <circle cx="20" cy="20" r="2.8" fill="#2f9e3a"/>
+      </svg>
+      <span>Geo<em>polis</em> Consultores</span>
+    </div>
+    <div class="lema">GEOGRAFÍA · TERRITORIO · TECNOLOGÍA</div>
+  </header>
+
+  <h1>Tres geógrafos,<br><em>un propósito</em></h1>
+  <p class="bajada">Titulados de la Pontificia Universidad Católica de Chile, con posgrados en planificación territorial, gestión del riesgo y SIG. Experiencia en MINVU, IDOM, EULA-UdeC, Itrend, Huella Local y Fundación Superación de la Pobreza.</p>
+
+  <div class="equipo">
+    <div class="persona">
+      <div class="avatar">JC</div>
+      <h3>José Córdova-Fredes</h3>
+      <div class="rol">Geógrafo · GeoDev &amp; Planificación Territorial</div>
+      <p>Doctor(c) en Planificación Territorial, U. de Barcelona. Especialista en SIG, plataformas geoespaciales web y proyectos de inversión pública.</p>
+    </div>
+    <div class="persona">
+      <div class="avatar">MG</div>
+      <h3>Matías Galarce Molina</h3>
+      <div class="rol">Geógrafo · SIG &amp; Territorio Comunitario</div>
+      <p>Diploma de Postítulo en SIG, U. de Chile. Especialista en diagnósticos socioterritoriales y PRRD a escala barrial.</p>
+    </div>
+    <div class="persona">
+      <div class="avatar">CP</div>
+      <h3>Cristóbal Palma Torres</h3>
+      <div class="rol">Geógrafo · Gestión del Riesgo &amp; Resiliencia</div>
+      <p>Diplomado(c) en Reducción del Riesgo de Desastre y Gestión de la Emergencia, UTFSM. Especialista en PRRD, PCE y resiliencia territorial.</p>
+    </div>
+  </div>
+
+  <div class="seccion">Pruébalo en línea</div>
+  <div class="demos">
+    <div class="tarjeta">
+      <span class="etiqueta">● SITIC · En desarrollo</span>
+      <h3>Riesgo de incendio</h3>
+      <p>Análisis forestal y urbano por comuna, construido sobre el motor de SITIC.</p>
+      <a class="url" href="https://www.geopolis.cl/visualizador/demo/">geopolis.cl/visualizador/demo</a>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">Academia</span>
+      <h3>Módulo «El calor en tu barrio»</h3>
+      <p>Curso completo con quiz, mapa de sombra del barrio, certificado y paquete SCORM descargable.</p>
+      <a class="url" href="https://www.geopolis.cl/academia/demo/">geopolis.cl/academia/demo</a>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">API de Mapas</span>
+      <h3>Playground de mapas</h3>
+      <p>Geocodificación de direcciones de Chile, rutas en auto, a pie y en bicicleta, y matriz de tiempos.</p>
+      <a class="url" href="https://www.geopolis.cl/api-mapas/demo/">geopolis.cl/api-mapas/demo</a>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">SIG Corporativo</span>
+      <h3>Visor ArcGIS + OGC y mesa de soporte</h3>
+      <p>Servicios ArcGIS REST y OGC en un mismo mapa, y una mesa de soporte con bolsa de horas y plazos.</p>
+      <a class="url" href="https://www.geopolis.cl/sig-corporativo/demo/">geopolis.cl/sig-corporativo/demo</a>
+    </div>
+  </div>
+
+  <div class="contacto">
+    <div>
+      <h2>¿Tienes un<br><em>proyecto territorial?</em></h2>
+      <p>Conversemos sobre cómo podemos apoyar tu proyecto con nuestras capacidades en geografía, ambiente y tecnología.</p>
+    </div>
+    <div>
+      <div class="dato"><span>EMAIL</span><b><a href="mailto:contacto@geopolis.cl" style="color:inherit;text-decoration:none">contacto@geopolis.cl</a></b></div>
+      <div class="dato"><span>SITIO WEB</span><b><a href="https://www.geopolis.cl/" style="color:inherit;text-decoration:none">www.geopolis.cl</a></b></div>
+      <div class="dato"><span>COBERTURA</span><b>Chile</b></div>
+    </div>
+  </div>
+
+  <p class="copy">© 2026 Geopolis Consultores · Todos los derechos reservados</p>
+</section>
+
+</body>
+</html>

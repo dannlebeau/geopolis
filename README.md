@@ -73,6 +73,18 @@ Para probar las conversiones (desde `api-mapas/demo`, sin red):
 node scripts/probar-formatos.cjs
 ```
 
+## Brochure
+
+El PDF que se descarga desde Contacto (`assests/brochure-geopolis.pdf`) se genera desde `assests/brochure/brochure.html` (A4, dos páginas). Para actualizarlo, edita el HTML y vuelve a imprimirlo con Edge o Chrome sin interfaz (necesita red para las fuentes):
+
+```bash
+"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --no-pdf-header-footer \
+  --virtual-time-budget=10000 --print-to-pdf="$PWD/assests/brochure-geopolis.pdf" \
+  "file:///$PWD/assests/brochure/brochure.html"
+```
+
+Revisa que siga en dos páginas antes de subirlo.
+
 ## Secciones
 
 | Sección | Descripción |
