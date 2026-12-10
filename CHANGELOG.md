@@ -10,7 +10,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 
 - Sección I+D+I en el inicio (`#idi`), en el menú y en el pie, con las líneas de innovación de Geopolis:
   - Territorio Nomade, el plugin para QGIS, disponible y enlazado a territorionomade.cl.
-  - GEOIA, en exploración: IA sobre imágenes satelitales para reconocer agua, vegetación y floraciones, y detectar cambios.
+  - GEOIA, en exploración: IA sobre imágenes satelitales para reconocer agua, vegetación y floraciones, y detectar cambios. Se investiga con Google Earth Engine y con el modelo fundacional abierto Clay.
   - Metro IA por WhatsApp, en diseño: asistente para pasajeros y consultas de geoanálisis para municipios y planificadores.
 
 ## [0.5.1] - 2026-12-06
