@@ -4,6 +4,15 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.6.0] - 2026-12-10
+
+### Added
+
+- Sección I+D+I en el inicio (`#idi`), en el menú y en el pie, con las líneas de innovación de Geopolis:
+  - Territorio Nomade, el plugin para QGIS, disponible y enlazado a territorionomade.cl.
+  - GEOIA, en exploración: IA sobre imágenes satelitales para reconocer agua, vegetación y floraciones, y detectar cambios.
+  - Metro IA por WhatsApp, en diseño: asistente para pasajeros y consultas de geoanálisis para municipios y planificadores.
+
 ## [0.5.1] - 2026-12-06
 
 ### Changed
@@ -73,6 +82,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.6.0]: https://github.com/dannlebeau/geopolis/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/dannlebeau/geopolis/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/dannlebeau/geopolis/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/dannlebeau/geopolis/compare/v0.3.0...v0.4.0
