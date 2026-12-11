@@ -9,8 +9,13 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 ### Added
 
 - Sección I+D+I en el inicio (`#idi`), en el menú y en el pie, con las líneas de innovación de Geopolis:
-  - Territorio Nomade, el plugin para QGIS, disponible y enlazado a territorionomade.cl.
+  - Territorio Nomade, el plugin para QGIS, enlazado a su página de presentación.
   - GEOIA, en exploración: IA sobre imágenes satelitales para reconocer agua, vegetación y floraciones, y detectar cambios. Se investiga con Google Earth Engine y con el modelo fundacional abierto Clay.
+- Página `/territorio-nomade` (`territorio-nomade.html`), presentación del plugin al estilo de GEOIA. Aún no enlaza a territorionomade.cl:
+  - Cifras del servicio.
+  - Galería con tres capturas de la demo (Quinta Normal y Puerto Montt), en `assests/nomade/`.
+  - Comparación entre el trabajo de hoy y el trabajo con Nomade.
+  - Qué incluye, por qué QGIS y un botón para pedir probarlo.
 - Página `/geoia` (`geoia.html`), enlazada desde la tarjeta GEOIA y en el sitemap:
   - Mapa con los seis casos chilenos.
   - Ejemplos de reconocimiento satelital con su código para el Code Editor de Earth Engine, con botón para copiarlo: agua, desierto florido, vegetación, incendios, cobertura de suelo y nieve.
