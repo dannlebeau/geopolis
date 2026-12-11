@@ -4,6 +4,18 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.7.0] - 2026-12-10
+
+### Added
+
+- Bloqueo del clic derecho en todas las páginas del sitio, incluidos los demos y el brochure. Con el clic derecho también se bloquean:
+  - el arrastre de contenido;
+  - F12;
+  - Ctrl+Shift+I/J/C, para abrir las herramientas de desarrollo;
+  - Ctrl+U, para ver el código fuente;
+  - Ctrl+S, para guardar la página.
+- La protección vive en un archivo común, `assests/js/proteccion.js`. Antes solo existía en el inicio, escrita dentro de la página; ahora el inicio también carga el archivo común.
+
 ## [0.6.1] - 2026-12-10
 
 ### Fixed
@@ -97,6 +109,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.7.0]: https://github.com/dannlebeau/geopolis/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/dannlebeau/geopolis/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/dannlebeau/geopolis/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/dannlebeau/geopolis/compare/v0.5.0...v0.5.1
