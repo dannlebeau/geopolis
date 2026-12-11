@@ -13,7 +13,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - GEOIA, en exploración: IA sobre imágenes satelitales para reconocer agua, vegetación y floraciones, y detectar cambios. Se investiga con Google Earth Engine y con el modelo fundacional abierto Clay.
 - Página `/territorio-nomade` (`territorio-nomade.html`), presentación del plugin al estilo de GEOIA. Aún no enlaza a territorionomade.cl:
   - Cifras del servicio.
-  - Galería con tres capturas de la demo (Quinta Normal y Puerto Montt), en `assests/nomade/`.
+  - Galería con tres capturas de la demo, todas de Quinta Normal, en `assests/nomade/`.
   - Comparación entre el trabajo de hoy y el trabajo con Nomade.
   - Qué incluye, por qué QGIS y un botón para pedir probarlo.
 - Página `/geoia` (`geoia.html`), enlazada desde la tarjeta GEOIA y en el sitemap:
