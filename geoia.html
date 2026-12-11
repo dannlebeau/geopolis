@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GEOIA, la línea de I+D+I de Geopolis en reconocimiento satelital: agua, desierto florido, vegetación, incendios, cobertura de suelo y nieve, con el código de cada ejemplo.">
+    <link rel="canonical" href="https://www.geopolis.cl/geoia">
+    <title>GEOIA · Reconocimiento satelital con IA | Geopolis Consultores</title>
+
+    <link rel="icon" type="image/svg+xml" href="assests/logo-geopolis.svg">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1842499606253396"
+     crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#050d1a;--bg2:#080f1e;--bg3:#0d1a30;
+            --cyan:#56bf56;--cyan-dim:rgba(86,191,86,0.12);
+            --green:#00f593;--green-dim:rgba(0,245,147,0.12);
+            --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+            --text:#e8f0ff;--muted:#7a8fad;--border:rgba(86,191,86,0.12);--r:12px
+        }
+        html{scroll-behavior:smooth;color-scheme:dark}
+        body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.7}
+        a{color:var(--cyan)}
+        nav{position:sticky;top:0;z-index:1000;background:rgba(5,13,26,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
+        .nav-logo{display:inline-flex;align-items:center;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--text)}
+        .nav-logo span{color:var(--cyan)}
+        .back{font-size:.85rem;color:var(--muted);text-decoration:none}
+        .back:hover{color:var(--cyan)}
+
+        main{max-width:900px;margin:0 auto;padding:4rem 2rem 6rem}
+        .eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);border:1px solid rgba(167,139,250,.3);border-radius:999px;padding:.4rem 1rem;margin-bottom:1.4rem}
+        h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin-bottom:1.2rem;letter-spacing:-.02em;line-height:1.15}
+        h1 em{font-style:normal;color:var(--purple)}
+        .lead{color:var(--muted);font-size:1.02rem;max-width:700px}
+        p{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem;max-width:700px}
+        h2{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;margin:3.2rem 0 1rem;color:var(--text)}
+        h3{font-family:'Space Grotesk',sans-serif;font-size:.98rem;font-weight:600;margin-bottom:.4rem;color:var(--text)}
+        strong{color:var(--text)}
+
+        .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.4rem}
+        .compare-col{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem 1.5rem}
+        .compare-col.highlight{border-color:rgba(167,139,250,.35)}
+        .compare-col h3{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+        .compare-col ul{padding-left:1.1rem}
+        .compare-col li{font-size:.86rem;color:var(--muted);margin-bottom:.6rem}
+        @media(max-width:640px){.compare-grid{grid-template-columns:1fr}}
+
+        .note-box{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--r);padding:1.2rem 1.4rem;font-size:.83rem;color:var(--muted);line-height:1.7;margin:1.4rem 0}
+        .note-box strong{color:var(--purple)}
+
+        #mapa{height:420px;border-radius:var(--r);border:1px solid var(--border);margin-top:1.2rem;background:var(--bg3)}
+        .leaflet-popup-content{font-family:'Inter',sans-serif;font-size:.85rem}
+        .leaflet-popup-content a{color:#2e7d32;font-weight:600}
+
+        .ej{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);margin-bottom:.8rem;overflow:hidden;scroll-margin-top:5rem}
+        .ej summary{cursor:pointer;padding:1.1rem 1.3rem;display:flex;align-items:center;gap:1rem;list-style:none}
+        .ej summary::-webkit-details-marker{display:none}
+        .ej summary::after{content:'\f078';font-family:'Font Awesome 6 Free';font-weight:900;font-size:.72rem;color:var(--muted);transition:transform .25s;margin-left:auto;flex-shrink:0}
+        .ej[open] summary::after{transform:rotate(180deg)}
+        .ej-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--purple-dim);color:var(--purple);flex-shrink:0}
+        .ej-tit{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.98rem;color:var(--text);line-height:1.3}
+        .ej-sub{font-size:.8rem;color:var(--muted)}
+        .ej-body{padding:0 1.3rem 1.3rem}
+        .ej-body p{font-size:.88rem}
+        .meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+        .tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:.15rem .5rem}
+        .codigo{position:relative}
+        .codigo pre{background:#030812;border:1px solid var(--border);border-radius:10px;padding:1rem;overflow:auto;max-height:420px;font-family:'JetBrains Mono',monospace;font-size:.74rem;line-height:1.55;color:#cfe0ff;tab-size:2}
+        .copiar{position:absolute;top:.6rem;right:.9rem;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.3rem .7rem;font-size:.75rem;cursor:pointer;font-family:'Inter',sans-serif}
+        .copiar:hover{border-color:var(--purple)}
+        .licencia{font-size:.75rem;margin-top:.8rem}
+        .licencia summary{cursor:pointer;color:var(--muted)}
+        .licencia pre{white-space:pre-wrap;font-size:.7rem;color:var(--muted);margin-top:.5rem}
+
+        .pasos{counter-reset:paso;list-style:none;margin-top:1rem}
+        .pasos li{counter-increment:paso;position:relative;padding-left:2.4rem;margin-bottom:.9rem;font-size:.9rem;color:var(--muted)}
+        .pasos li::before{content:counter(paso);position:absolute;left:0;top:.05rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--purple-dim);color:var(--purple);display:grid;place-items:center;font-size:.78rem;font-weight:700}
+
+        .cta-final{text-align:center;margin-top:4rem;padding:2.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:16px}
+        .cta-final h2{margin-top:0}
+        .cta-final p{margin:0 auto 1rem;max-width:520px}
+        .cta{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--cyan),#2e9a2e);color:#050d1a;padding:.85rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem;margin-top:.6rem}
+
+        footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
+        footer a{color:var(--muted);text-decoration:none;margin:0 .5rem}
+        footer a:hover{color:var(--cyan)}
+
+        @media(max-width:640px){main{padding:3rem 1.3rem 4rem}nav{padding:1rem 1.3rem}#mapa{height:340px}}
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">Geo<span>polis</span></a>
+    <a href="index.html#idi" class="back"><i class="fas fa-arrow-left"></i> Volver a I+D+I</a>
+</nav>
+
+<main>
+    <span class="eyebrow">I+D+I · En exploración</span>
+    <h1>GEOIA: <em>reconocer el territorio</em> desde el satélite</h1>
+    <p class="lead">
+        GEOIA es nuestra línea de investigación en reconocimiento satelital. Buscamos que una
+        imagen de satélite responda sola preguntas concretas: dónde hay agua y cuánta queda,
+        cuándo florece el desierto, qué se quemó, dónde creció la ciudad o cuánta nieve cayó
+        este invierno. Aquí publicamos los ejemplos con su código, a medida que les damos rodaje.
+    </p>
+
+    <section id="enfoque">
+        <h2>Dos herramientas, un mismo objetivo</h2>
+        <div class="compare-grid">
+            <div class="compare-col">
+                <h3><i class="fas fa-flask" style="color:var(--cyan)"></i> Investigación con Google Earth Engine</h3>
+                <ul>
+                    <li>Décadas de imágenes Sentinel, Landsat y MODIS listas para procesar en la nube.</li>
+                    <li>Índices espectrales probados (MNDWI, NDVI, NBR, NDSI) y clasificaciones como Dynamic World.</li>
+                    <li>Lo usamos para explorar y calibrar métodos, bajo su licencia no comercial.</li>
+                </ul>
+            </div>
+            <div class="compare-col highlight">
+                <h3><i class="fas fa-brain" style="color:var(--purple)"></i> Producción con Clay, IA abierta</h3>
+                <ul>
+                    <li><a href="https://github.com/dannlebeau/model" target="_blank" rel="noopener">Clay</a> es un modelo fundacional abierto (Apache 2.0) entrenado con imágenes de todo el planeta.</li>
+                    <li>Con pocos ejemplos etiquetados aprende a reconocer agua, flores o áreas quemadas, y a encontrar lugares parecidos.</li>
+                    <li>Corre sobre datos abiertos (STAC, Copernicus), sin depender de una plataforma cerrada.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="casos">
+        <h2>Seis casos chilenos</h2>
+        <p>Cada punto es un ejemplo. Haz clic para ver qué reconoce y su código.</p>
+        <div id="mapa" role="region" aria-label="Mapa de los casos de GEOIA"></div>
+    </section>
+
+    <section id="ejemplos">
+        <h2>Los ejemplos, con su código</h2>
+        <div class="note-box">
+            <strong>En rodaje:</strong> son scripts para el
+            <a href="https://code.earthengine.google.com" target="_blank" rel="noopener">Code Editor de Earth Engine</a>
+            que estamos validando caso a caso. Pega el código, presiona <em>Run</em> y cambia los
+            parámetros de arriba (zona, fechas, umbrales) para probarlo en tu territorio. Necesitas
+            una cuenta de Earth Engine para uso no comercial.
+        </div>
+
+        <details class="ej" id="agua">
+            <summary>
+                <span class="ej-ico"><i class="fas fa-water"></i></span>
+                <span><span class="ej-tit">01 · Agua superficial</span><br><span class="ej-sub">Laguna de Aculeo, Paine</span></span>
+            </summary>
+            <div class="ej-body">
+                <p>Mide el agua actual con Sentinel-2 usando el índice MNDWI y muestra la superficie de agua de cada año desde 1984 con JRC Global Surface Water. Sirve para ver cuándo se secó la laguna y si se ha recuperado.</p>
+                <div class="meta"><span class="tag">Sentinel-2</span><span class="tag">MNDWI</span><span class="tag">JRC Global Surface Water</span><span class="tag">Cloud Score+</span></div>
+                <div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/**
+ * GEOIA · Ejemplo 01: agua superficial
+ *
+ * Laguna de Aculeo (Paine, RM). Mide el agua actual con Sentinel-2 (MNDWI) y muestra el historial 1984–2021
+ * con JRC Global Surface Water. Permite ver cuándo la laguna se secó y si se ha recuperado.
+ *
+ * Uso: pegar en https://code.earthengine.google.com y presionar Run.
+ * Solo investigación: Earth Engine se usa aquí bajo su licencia no comercial.
+ */
+
+// ---------- Parámetros (cambiar para otro cuerpo de agua) ----------
+var CENTRO = ee.Geometry.Point([-70.90, -33.84]);
+var AOI = CENTRO.buffer(6000);
+var INICIO = '2025-01-01';
+var FIN = '2025-03-31';
+var UMBRAL_MNDWI = 0.0; // MNDWI &gt; 0 se considera agua
+var CS_MIN = 0.6;       // Cloud Score+: 1 = cielo despejado
+
+// ---------- Sentinel-2 sin nubes (mediana del periodo) ----------
+var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterBounds(AOI)
+  .filterDate(INICIO, FIN)
+  .linkCollection(csPlus, ['cs_cdf'])
+  .map(function (img) {
+    return img.updateMask(img.select('cs_cdf').gte(CS_MIN));
+  })
+  .median()
+  .clip(AOI);
+
+// MNDWI = (verde − SWIR1) / (verde + SWIR1): el agua absorbe el SWIR y resalta frente a suelo y vegetación.
+var mndwi = s2.normalizedDifference(['B3', 'B11']).rename('MNDWI');
+var agua = mndwi.gt(UMBRAL_MNDWI).selfMask();
+
+var aguaHa = ee.Image.pixelArea().divide(1e4).updateMask(agua).reduceRegion({
+  reducer: ee.Reducer.sum(),
+  geometry: AOI,
+  scale: 10,
+  maxPixels: 1e9
+});
+print('Agua detectada con Sentinel-2 (ha), ' + INICIO + ' a ' + FIN, aguaHa.get('area'));
+
+// ---------- Historial anual con JRC (1984–2021) ----------
+var ocurrencia = ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('occurrence').clip(AOI);
+
+var serie = ee.ImageCollection('JRC/GSW1_4/YearlyHistory')
+  .filterBounds(AOI)
+  .map(function (img) {
+    var esAgua = img.select('waterClass').gte(2); // 2 = estacional, 3 = permanente
+    var ha = ee.Image.pixelArea().divide(1e4).updateMask(esAgua).reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: AOI,
+      scale: 30,
+      maxPixels: 1e9
+    }).get('area');
+    return ee.Feature(null, {
+      anio: ee.Date(img.get('system:time_start')).get('year'),
+      agua_ha: ha
+    });
+  });
+
+print(ui.Chart.feature.byFeature(serie, 'anio', ['agua_ha'])
+  .setChartType('ColumnChart')
+  .setOptions({
+    title: 'Superficie de agua por año (JRC Global Surface Water)',
+    hAxis: {title: 'Año', format: '####'},
+    vAxis: {title: 'Hectáreas'},
+    legend: {position: 'none'},
+    colors: ['#1f78b4']
+  }));
+
+// ---------- Mapa ----------
+Map.centerObject(AOI, 12);
+Map.addLayer(s2, {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}, 'Sentinel-2 color real');
+Map.addLayer(ocurrencia, {min: 0, max: 100, palette: ['ffffff', 'ffbbbb', '0000ff']}, 'Ocurrencia de agua 1984–2021 (%)', false);
+Map.addLayer(mndwi, {min: -0.6, max: 0.6, palette: ['8c510a', 'f6e8c3', '5ab4ac', '01665e']}, 'MNDWI', false);
+Map.addLayer(agua, {palette: ['00b7ff']}, 'Agua detectada');</code></pre></div>
+            </div>
+        </details>
+
+        <details class="ej" id="desierto-florido">
+            <summary>
+                <span class="ej-ico"><i class="fas fa-seedling"></i></span>
+                <span><span class="ej-tit">02 · Desierto florido</span><br><span class="ej-sub">Provincia de Huasco, floración de 2015</span></span>
+            </summary>
+            <div class="ej-body">
+                <p>Un píxel florece cuando su NDVI supera 0,20 y además está más de 0,02 por encima de lo normal para esa época del año. Entrega la serie de km² en floración y un mapa de dónde floreció durante el evento.</p>
+                <div class="meta"><span class="tag">MODIS MOD13Q1</span><span class="tag">NDVI</span><span class="tag">Anomalía climatológica</span></div>
+                <div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/**
+ * GEOIA · Ejemplo 02: desierto florido
+ *
+ * Detecta la floración del desierto con NDVI de MODIS MOD13Q1 (250 m, compuestos de 16 días):
+ * un píxel florece cuando su NDVI &gt; 0,20 y además supera en más de 0,02 a su climatología para esa época del año.
+ *
+ * Adaptado de geoia-bloom-huasco, © 2025 Guillermo Fuentes Jaque, licencia MIT
+ * (https://github.com/djwillichile/geoia-bloom-huasco). Licencia: https://github.com/djwillichile/geoia-bloom-huasco/blob/main/LICENSE
+ * Cambios: portado de Python a JavaScript del Code Editor y área parametrizable por provincia (FAO GAUL).
+ *
+ * Uso: pegar en https://code.earthengine.google.com y presionar Run.
+ * Solo investigación: Earth Engine se usa aquí bajo su licencia no comercial.
+ */
+
+// ---------- Parámetros ----------
+var PROVINCIA = 'Huasco'; // nombre en FAO GAUL nivel 2 (en Chile = provincias)
+var CLIMA_INICIO = '2000-01-01';
+var CLIMA_FIN = '2025-01-01';
+var SERIE_INICIO = '2014-01-01';
+var SERIE_FIN = '2025-01-01';
+var EVENTO_INICIO = '2015-09-01'; // floración grande de 2015
+var EVENTO_FIN = '2015-12-01';
+var UMBRAL_NDVI = 0.20;
+var UMBRAL_ANOM = 0.02;
+
+// ---------- Área ----------
+var provincias = ee.FeatureCollection('FAO/GAUL/2015/level2').filter(ee.Filter.eq('ADM0_NAME', 'Chile'));
+var AOI = provincias.filter(ee.Filter.eq('ADM2_NAME', PROVINCIA)).geometry();
+print('Provincias disponibles (por si el nombre no calza)', provincias.aggregate_array('ADM2_NAME').sort());
+
+// ---------- MODIS: calidad, escala y "slot" de 16 días ----------
+function preparar(img) {
+  var doy = ee.Date(img.get('system:time_start')).getRelative('day', 'year'); // 0..365
+  var ndvi = img.select('NDVI')
+    .multiply(0.0001)
+    .updateMask(img.select('SummaryQA').lte(1)) // calidad buena o marginal
+    .rename('NDVI');
+  return ndvi
+    .set('slot16', ee.Number(doy).divide(16).floor())
+    .set('system:time_start', img.get('system:time_start'));
+}
+
+var modis = ee.ImageCollection('MODIS/061/MOD13Q1').filterBounds(AOI);
+
+// Climatología: NDVI promedio de cada uno de los 23 slots del año.
+var historico = modis.filterDate(CLIMA_INICIO, CLIMA_FIN).map(preparar);
+var clima = ee.ImageCollection.fromImages(ee.List.sequence(0, 22).map(function (s) {
+  return historico.filter(ee.Filter.eq('slot16', s)).mean().rename('NDVI').set('slot16', s);
+}));
+
+function anomaliaYFloracion(img) {
+  var ref = ee.Image(clima.filter(ee.Filter.eq('slot16', img.get('slot16'))).first());
+  var anom = img.subtract(ref).rename('Anomalia');
+  var flor = img.gt(UMBRAL_NDVI).and(anom.gt(UMBRAL_ANOM)).rename('Floracion');
+  return img.addBands(anom).addBands(flor).copyProperties(img, ['system:time_start', 'slot16']);
+}
+
+// ---------- Serie: km² en floración por compuesto ----------
+var serie = modis.filterDate(SERIE_INICIO, SERIE_FIN).map(preparar).map(anomaliaYFloracion)
+  .map(function (img) {
+    var km2 = ee.Image.pixelArea().divide(1e6).updateMask(img.select('Floracion')).reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: AOI,
+      scale: 250,
+      maxPixels: 1e9,
+      tileScale: 4
+    }).get('area');
+    return ee.Feature(null, {'system:time_start': img.get('system:time_start'), floracion_km2: km2});
+  });
+
+print(ui.Chart.feature.byFeature(serie, 'system:time_start', ['floracion_km2'])
+  .setOptions({
+    title: 'Superficie en floración, provincia de ' + PROVINCIA + ' (MOD13Q1)',
+    hAxis: {title: 'Fecha', format: 'yyyy'},
+    vAxis: {title: 'km²'},
+    legend: {position: 'none'},
+    colors: ['#c51b7d'],
+    lineWidth: 1,
+    pointSize: 2
+  }));
+
+// ---------- Mapa: frecuencia de floración durante el evento ----------
+var evento = modis.filterDate(EVENTO_INICIO, EVENTO_FIN).map(preparar).map(anomaliaYFloracion);
+var frecuencia = evento.select('Floracion').sum().selfMask().clip(AOI);
+var ndviMax = evento.select('NDVI').max().clip(AOI);
+
+Map.centerObject(AOI, 8);
+Map.addLayer(ndviMax, {min: 0, max: 0.6, palette: ['f7f4ee', 'd9c89e', '9fbf5a', '3d8b2f', '0b4f1b']}, 'NDVI máximo del evento', false);
+Map.addLayer(frecuencia, {min: 1, max: 5, palette: ['fde0ef', 'f1b6da', 'de77ae', 'c51b7d', '8e0152']}, 'Compuestos en floración');
+Map.addLayer(ee.Image().paint(AOI, 1, 2), {palette: ['333333']}, 'Provincia');</code></pre></div>
+                <details class="licencia">
+                    <summary>Adaptado de geoia-bloom-huasco (Guillermo Fuentes Jaque, licencia MIT)</summary>
+                    <pre>MIT License
+
+Copyright (c) 2025 Guillermo Fuentes Jaque
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+                </details>
+            </div>
+        </details>
+
+        <details class="ej" id="vegetacion">
+            <summary>
+                <span class="ej-ico"><i class="fas fa-tree"></i></span>
+                <span><span class="ej-tit">03 · Vegetación y áreas verdes</span><br><span class="ej-sub">Provincia de Santiago, verano 2019 vs 2025</span></span>
+            </summary>
+            <div class="ej-body">
+                <p>Compara el NDVI de verano de dos años con Sentinel-2 a 10 m: en rojo, dónde se perdió vegetación; en azul, dónde se ganó. También calcula las hectáreas vegetadas de cada año.</p>
+                <div class="meta"><span class="tag">Sentinel-2</span><span class="tag">NDVI</span><span class="tag">Detección de cambios</span></div>
+                <div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/**
+ * GEOIA · Ejemplo 03: vegetación y áreas verdes
+ *
+ * Compara el NDVI de verano (enero–febrero) de dos años con Sentinel-2 (10 m) para ver dónde se perdió
+ * o se ganó vegetación, y cuánta superficie vegetada (NDVI &gt; 0,4) había cada año.
+ *
+ * Uso: pegar en https://code.earthengine.google.com y presionar Run.
+ * Solo investigación: Earth Engine se usa aquí bajo su licencia no comercial.
+ */
+
+// ---------- Parámetros ----------
+var PROVINCIA = 'Santiago'; // FAO GAUL nivel 2; para una comuna, reemplazar AOI por una geometría dibujada
+var ANIO_REF = 2019;
+var ANIO = 2025;
+var UMBRAL_VEG = 0.4;
+var CS_MIN = 0.6;
+
+var provincias = ee.FeatureCollection('FAO/GAUL/2015/level2').filter(ee.Filter.eq('ADM0_NAME', 'Chile'));
+var AOI = provincias.filter(ee.Filter.eq('ADM2_NAME', PROVINCIA)).geometry();
+
+// ---------- NDVI de verano sin nubes ----------
+var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
+
+function ndviVerano(anio) {
+  return ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+    .filterBounds(AOI)
+    .filterDate(anio + '-01-01', anio + '-03-01')
+    .linkCollection(csPlus, ['cs_cdf'])
+    .map(function (img) {
+      return img.updateMask(img.select('cs_cdf').gte(CS_MIN));
+    })
+    .median()
+    .normalizedDifference(['B8', 'B4'])
+    .rename('NDVI')
+    .clip(AOI);
+}
+
+var ndviRef = ndviVerano(ANIO_REF);
+var ndvi = ndviVerano(ANIO);
+var dif = ndvi.subtract(ndviRef).rename('dNDVI');
+
+function haVegetadas(img) {
+  return ee.Image.pixelArea().divide(1e4).updateMask(img.gt(UMBRAL_VEG)).reduceRegion({
+    reducer: ee.Reducer.sum(),
+    geometry: AOI,
+    scale: 20, // 20 m para que la provincia completa calcule rápido
+    maxPixels: 1e10,
+    tileScale: 4
+  }).get('area');
+}
+print('Hectáreas con NDVI &gt; ' + UMBRAL_VEG + ' en ' + ANIO_REF, haVegetadas(ndviRef));
+print('Hectáreas con NDVI &gt; ' + UMBRAL_VEG + ' en ' + ANIO, haVegetadas(ndvi));
+
+// ---------- Mapa ----------
+var paletaNdvi = ['f7f4ee', 'd9c89e', '9fbf5a', '3d8b2f', '0b4f1b'];
+Map.centerObject(AOI, 10);
+Map.addLayer(ndviRef, {min: 0, max: 0.8, palette: paletaNdvi}, 'NDVI verano ' + ANIO_REF, false);
+Map.addLayer(ndvi, {min: 0, max: 0.8, palette: paletaNdvi}, 'NDVI verano ' + ANIO, false);
+Map.addLayer(dif, {min: -0.3, max: 0.3, palette: ['b2182b', 'f4a582', 'f7f7f7', '92c5de', '2166ac']},
+  'Cambio de NDVI (rojo = pérdida, azul = ganancia)');
+Map.addLayer(ee.Image().paint(AOI, 1, 2), {palette: ['333333']}, 'Provincia');</code></pre></div>
+            </div>
+        </details>
+
+        <details class="ej" id="incendios">
+            <summary>
+                <span class="ej-ico"><i class="fas fa-fire"></i></span>
+                <span><span class="ej-tit">04 · Área quemada y severidad</span><br><span class="ej-sub">Incendio de Viña del Mar, febrero de 2024</span></span>
+            </summary>
+            <div class="ej-body">
+                <p>Calcula el dNBR, la diferencia del índice de quemado antes y después del incendio, y lo clasifica en cuatro niveles de severidad según el USGS, con las hectáreas de cada nivel.</p>
+                <div class="meta"><span class="tag">Sentinel-2</span><span class="tag">NBR / dNBR</span><span class="tag">Severidad USGS</span></div>
+                <div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/**
+ * GEOIA · Ejemplo 04: área quemada y severidad
+ *
+ * Incendio de Viña del Mar, Quilpué y Villa Alemana (2 de febrero de 2024). Calcula el dNBR
+ * (NBR antes − NBR después) con Sentinel-2 y lo clasifica según los umbrales de severidad del USGS.
+ *
+ * Uso: pegar en https://code.earthengine.google.com y presionar Run.
+ * Solo investigación: Earth Engine se usa aquí bajo su licencia no comercial.
+ */
+
+// ---------- Parámetros ----------
+var AOI = ee.Geometry.Point([-71.48, -33.06]).buffer(10000);
+var ANTES = ['2024-01-05', '2024-02-01'];
+var DESPUES = ['2024-02-05', '2024-03-10'];
+var CS_MIN = 0.6;
+
+// ---------- NBR = (NIR − SWIR2) / (NIR + SWIR2) ----------
+var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
+
+function mediana(rango) {
+  return ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+    .filterBounds(AOI)
+    .filterDate(rango[0], rango[1])
+    .linkCollection(csPlus, ['cs_cdf'])
+    .map(function (img) {
+      return img.updateMask(img.select('cs_cdf').gte(CS_MIN));
+    })
+    .median()
+    .clip(AOI);
+}
+
+var antes = mediana(ANTES);
+var despues = mediana(DESPUES);
+var dnbr = antes.normalizedDifference(['B8', 'B12'])
+  .subtract(despues.normalizedDifference(['B8', 'B12']))
+  .rename('dNBR');
+
+// Severidad (Key &amp; Benson, USGS): 1 baja, 2 moderada-baja, 3 moderada-alta, 4 alta.
+var severidad = ee.Image(0)
+  .where(dnbr.gte(0.10), 1)
+  .where(dnbr.gte(0.27), 2)
+  .where(dnbr.gte(0.44), 3)
+  .where(dnbr.gte(0.66), 4)
+  .rename('severidad')
+  .clip(AOI);
+var quemado = severidad.updateMask(severidad.gt(0));
+
+var porClase = ee.Image.pixelArea().divide(1e4).addBands(quemado).reduceRegion({
+  reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'clase'}),
+  geometry: AOI,
+  scale: 20,
+  maxPixels: 1e9
+});
+print('Hectáreas por clase de severidad (1 baja … 4 alta)', porClase.get('groups'));
+
+// ---------- Mapa ----------
+Map.centerObject(AOI, 12);
+Map.addLayer(antes, {bands: ['B12', 'B8', 'B4'], min: 0, max: 4000}, 'Antes (falso color)', false);
+Map.addLayer(despues, {bands: ['B12', 'B8', 'B4'], min: 0, max: 4000}, 'Después (falso color)');
+Map.addLayer(dnbr, {min: -0.2, max: 0.9, palette: ['1a9850', 'ffffbf', 'fdae61', 'd73027', '67001f']}, 'dNBR', false);
+Map.addLayer(quemado, {min: 1, max: 4, palette: ['fff7bc', 'fec44f', 'ec7014', '993404']}, 'Severidad');</code></pre></div>
+            </div>
+        </details>
+
+        <details class="ej" id="cobertura">
+            <summary>
+                <span class="ej-ico"><i class="fas fa-city"></i></span>
+                <span><span class="ej-tit">05 · Cobertura de suelo y crecimiento urbano</span><br><span class="ej-sub">Provincia de Chacabuco, 2017 vs 2025</span></span>
+            </summary>
+            <div class="ej-body">
+                <p>Usa Dynamic World, una clasificación de Sentinel-2 hecha con IA, para obtener la cobertura dominante de cada año (agua, árboles, cultivos, construido…) y medir cuánto suelo pasó a ser urbano.</p>
+                <div class="meta"><span class="tag">Dynamic World</span><span class="tag">Sentinel-2</span><span class="tag">Clasificación con IA</span></div>
+                <div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/**
+ * GEOIA · Ejemplo 05: cobertura de suelo y crecimiento urbano
+ *
+ * Usa Dynamic World (Sentinel-2 clasificado por IA, 10 m) para obtener la cobertura dominante de dos años
+ * y medir cuánto suelo pasó a "construido" en la provincia de Chacabuco (Colina, Lampa, Tiltil).
+ *
+ * Uso: pegar en https://code.earthengine.google.com y presionar Run.
+ * Solo investigación: Earth Engine se usa aquí bajo su licencia no comercial.
+ */
+
+// ---------- Parámetros ----------
+var PROVINCIA = 'Chacabuco'; // FAO GAUL nivel 2
+var ANIO_REF = 2017;
+var ANIO = 2025;
+
+var provincias = ee.FeatureCollection('FAO/GAUL/2015/level2').filter(ee.Filter.eq('ADM0_NAME', 'Chile'));
+var AOI = provincias.filter(ee.Filter.eq('ADM2_NAME', PROVINCIA)).geometry();
+
+var NOMBRES = ['agua', 'árboles', 'pasto', 'vegetación inundada', 'cultivos',
+  'matorral', 'construido', 'suelo desnudo', 'nieve y hielo'];
+var PALETA = ['419bdf', '397d49', '88b053', '7a87c6', 'e49635',
+  'dfc35a', 'c4281b', 'a59b8f', 'b39fe1'];
+
+// Cobertura dominante del año: la clase más frecuente (moda) de cada píxel.
+function coberturaAnual(anio) {
+  return ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
+    .filterBounds(AOI)
+    .filterDate(anio + '-01-01', (anio + 1) + '-01-01')
+    .select('label')
+    .mode()
+    .clip(AOI);
+}
+
+var ref = coberturaAnual(ANIO_REF);
+var actual = coberturaAnual(ANIO);
+
+function haPorClase(img, anio) {
+  var grupos = ee.List(ee.Image.pixelArea().divide(1e4).addBands(img).reduceRegion({
+    reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'clase'}),
+    geometry: AOI,
+    scale: 30, // 30 m para que la provincia calcule dentro del límite del Code Editor
+    maxPixels: 1e10,
+    tileScale: 8
+  }).get('groups'));
+  return ee.FeatureCollection(grupos.map(function (g) {
+    g = ee.Dictionary(g);
+    return ee.Feature(null, {
+      clase: ee.List(NOMBRES).get(g.getNumber('clase')),
+      anio: anio,
+      ha: g.getNumber('sum')
+    });
+  }));
+}
+
+var tabla = haPorClase(ref, ANIO_REF).merge(haPorClase(actual, ANIO));
+print(ui.Chart.feature.groups(tabla, 'clase', 'ha', 'anio')
+  .setChartType('ColumnChart')
+  .setOptions({title: 'Cobertura por clase (ha), ' + PROVINCIA, vAxis: {title: 'Hectáreas'}}));
+
+// Suelo que pasó a construido entre ambos años.
+var nuevoConstruido = actual.eq(6).and(ref.neq(6)).selfMask();
+print('Hectáreas que pasaron a construido', ee.Image.pixelArea().divide(1e4).updateMask(nuevoConstruido)
+  .reduceRegion({reducer: ee.Reducer.sum(), geometry: AOI, scale: 30, maxPixels: 1e10, tileScale: 8})
+  .get('area'));
+
+// ---------- Mapa ----------
+Map.centerObject(AOI, 10);
+Map.addLayer(ref, {min: 0, max: 8, palette: PALETA}, 'Cobertura ' + ANIO_REF, false);
+Map.addLayer(actual, {min: 0, max: 8, palette: PALETA}, 'Cobertura ' + ANIO);
+Map.addLayer(nuevoConstruido, {palette: ['ff00ff']}, 'Nuevo construido ' + ANIO_REF + '–' + ANIO);
+Map.addLayer(ee.Image().paint(AOI, 1, 2), {palette: ['333333']}, 'Provincia');</code></pre></div>
+            </div>
+        </details>
+
+        <details class="ej" id="nieve">
+            <summary>
+                <span class="ej-ico"><i class="fas fa-snowflake"></i></span>
+                <span><span class="ej-tit">06 · Nieve</span><br><span class="ej-sub">Cuenca del Maipo, 2001–2024</span></span>
+            </summary>
+            <div class="ej-body">
+                <p>Superficie nevada media de cada mes con el producto de nieve de MODIS, para comparar inviernos y ver el efecto de la megasequía en la reserva de agua de Santiago.</p>
+                <div class="meta"><span class="tag">MODIS MOD10A1</span><span class="tag">NDSI</span><span class="tag">Serie temporal</span></div>
+                <div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/**
+ * GEOIA · Ejemplo 06: nieve
+ *
+ * Superficie nevada mensual en la cuenca del Maipo con MODIS MOD10A1 (NDSI, 500 m), para comparar
+ * inviernos y ver la tendencia de la megasequía.
+ *
+ * Uso: pegar en https://code.earthengine.google.com y presionar Run.
+ * Solo investigación: Earth Engine se usa aquí bajo su licencia no comercial.
+ */
+
+// ---------- Parámetros ----------
+var PUNTO = ee.Geometry.Point([-70.05, -33.75]); // alta cordillera del Maipo
+var NIVEL_CUENCA = 'WWF/HydroSHEDS/v1/Basins/hybas_6';
+var INICIO = ee.Date('2001-01-01');
+var MESES = 24 * 12;        // 2001–2024
+var UMBRAL_NDSI = 40;       // NDSI_Snow_Cover (0–100): ≥ 40 se cuenta como nieve
+var MES_MAPA = ['2024-08-01', '2024-09-01'];
+
+var AOI = ee.Feature(ee.FeatureCollection(NIVEL_CUENCA).filterBounds(PUNTO).first()).geometry();
+var modis = ee.ImageCollection('MODIS/061/MOD10A1').filterBounds(AOI).select('NDSI_Snow_Cover');
+
+function nieve(img) {
+  return img.gte(UMBRAL_NDSI).rename('nieve').copyProperties(img, ['system:time_start']);
+}
+
+// Fracción de días con nieve en cada píxel durante el mes, multiplicada por el área del píxel.
+var serie = ee.FeatureCollection(ee.List.sequence(0, MESES - 1).map(function (m) {
+  var desde = INICIO.advance(m, 'month');
+  var fraccion = modis.filterDate(desde, desde.advance(1, 'month')).map(nieve).mean();
+  var km2 = ee.Image.pixelArea().divide(1e6).multiply(fraccion).reduceRegion({
+    reducer: ee.Reducer.sum(),
+    geometry: AOI,
+    scale: 500,
+    maxPixels: 1e9
+  }).get('area');
+  return ee.Feature(null, {'system:time_start': desde.millis(), nieve_km2: km2});
+}));
+
+print(ui.Chart.feature.byFeature(serie, 'system:time_start', ['nieve_km2'])
+  .setOptions({
+    title: 'Superficie nevada media mensual, cuenca del Maipo (MOD10A1)',
+    hAxis: {title: 'Fecha', format: 'yyyy'},
+    vAxis: {title: 'km²'},
+    legend: {position: 'none'},
+    colors: ['#4393c3'],
+    lineWidth: 1
+  }));
+
+// ---------- Mapa ----------
+var diasConNieve = modis.filterDate(MES_MAPA[0], MES_MAPA[1]).map(nieve).mean().selfMask().clip(AOI);
+Map.centerObject(AOI, 9);
+Map.addLayer(diasConNieve, {min: 0, max: 1, palette: ['deebf7', '9ecae1', '4292c6', '08306b']},
+  'Fracción de días con nieve ' + MES_MAPA[0].slice(0, 7));
+Map.addLayer(ee.Image().paint(AOI, 1, 2), {palette: ['333333']}, 'Cuenca');</code></pre></div>
+            </div>
+        </details>
+    </section>
+
+    <section id="siguiente">
+        <h2>Lo que viene</h2>
+        <ol class="pasos">
+            <li>Validar cada ejemplo contra lo que ya se sabe del lugar y publicar sus mapas.</li>
+            <li>Bajar el análisis a escala comunal, con los mismos límites que usa <a href="territorio-nomade">Territorio Nomade</a>.</li>
+            <li>Reconocer con Clay: enseñarle con pocos ejemplos a encontrar agua, flores o áreas quemadas, y compararlo con los índices clásicos.</li>
+            <li>Llevar lo que funcione a servicios para municipios y proyectos, sobre datos abiertos.</li>
+        </ol>
+    </section>
+
+    <div class="cta-final">
+        <h2>¿Tienes un territorio que quieras mirar desde el satélite?</h2>
+        <p>Cuéntanos qué necesitas reconocer o monitorear y vemos si GEOIA puede responderlo.</p>
+        <a href="index.html#contacto" class="cta"><i class="fas fa-paper-plane"></i> Conversemos</a>
+    </div>
+</main>
+
+<footer>
+    <a href="index.html">Inicio</a> · <a href="acerca-de.html">Acerca de</a> · <a href="privacidad.html">Privacidad</a>
+    <p style="margin-top:.8rem">© 2026 Geopolis Consultores</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+ integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+    // Botones "Copiar"
+    document.querySelectorAll('.copiar').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var code = btn.parentElement.querySelector('code');
+            function aviso(ok) {
+                btn.textContent = ok ? 'Copiado ✓' : 'Selecciona y copia (Ctrl+C)';
+                setTimeout(function () { btn.textContent = 'Copiar'; }, 2200);
+            }
+            // Plan B si el portapapeles está bloqueado: seleccionar el código y copiar con execCommand.
+            function seleccionarYCopiar() {
+                var rango = document.createRange();
+                rango.selectNodeContents(code);
+                var sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(rango);
+                var ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                aviso(ok);
+            }
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code.textContent).then(function () { aviso(true); }, seleccionarYCopiar);
+            } else {
+                seleccionarYCopiar();
+            }
+        });
+    });
+
+    // Abrir el ejemplo indicado en la URL (#agua, #nieve…)
+    function abrirDesdeHash() {
+        var el = location.hash && document.querySelector('details.ej' + location.hash);
+        if (el) { el.open = true; el.scrollIntoView({behavior: 'smooth'}); }
+    }
+    window.addEventListener('hashchange', abrirDesdeHash);
+    abrirDesdeHash();
+
+    // Mapa de casos
+    if (!window.L) return;
+    var casos = [
+        {id: 'desierto-florido', nombre: 'Desierto florido', lugar: 'Provincia de Huasco', ll: [-28.57, -70.76], color: '#e879b9'},
+        {id: 'incendios', nombre: 'Área quemada', lugar: 'Viña del Mar', ll: [-33.06, -71.48], color: '#f97316'},
+        {id: 'cobertura', nombre: 'Crecimiento urbano', lugar: 'Provincia de Chacabuco', ll: [-33.20, -70.67], color: '#ef4444'},
+        {id: 'vegetacion', nombre: 'Vegetación', lugar: 'Provincia de Santiago', ll: [-33.45, -70.66], color: '#56bf56'},
+        {id: 'nieve', nombre: 'Nieve', lugar: 'Cuenca del Maipo', ll: [-33.75, -70.05], color: '#93c5fd'},
+        {id: 'agua', nombre: 'Agua superficial', lugar: 'Laguna de Aculeo', ll: [-33.84, -70.90], color: '#38bdf8'}
+    ];
+    var mapa = L.map('mapa', {scrollWheelZoom: false, zoomSnap: 0.25});
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18,
+        attribution: 'Imagen &copy; Esri, Maxar, Earthstar Geographics y la comunidad de usuarios SIG'
+    }).addTo(mapa);
+    var puntos = casos.map(function (c) {
+        return L.circleMarker(c.ll, {radius: 9, color: '#ffffff', weight: 2, fillColor: c.color, fillOpacity: .95})
+            .bindPopup('<strong>' + c.nombre + '</strong><br>' + c.lugar + '<br><a href="#' + c.id + '">Ver ejemplo y código</a>')
+            .addTo(mapa);
+    });
+    mapa.fitBounds(L.featureGroup(puntos).getBounds().pad(0.08));
+})();
+</script>
+
+</body>
+</html>

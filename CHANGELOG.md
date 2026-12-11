@@ -4,6 +4,24 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.6.0] - 2026-12-10
+
+### Added
+
+- Sección I+D+I en el inicio (`#idi`), en el menú y en el pie, con las líneas de innovación de Geopolis:
+  - Territorio Nomade, el plugin para QGIS, enlazado a su página de presentación.
+  - GEOIA, en exploración: IA sobre imágenes satelitales para reconocer agua, vegetación y floraciones, y detectar cambios. Se investiga con Google Earth Engine y con el modelo fundacional abierto Clay.
+- Página `/territorio-nomade` (`territorio-nomade.html`), presentación del plugin al estilo de GEOIA. Aún no enlaza a territorionomade.cl:
+  - Cifras del servicio.
+  - Galería con tres capturas de la demo (Quinta Normal y Puerto Montt), en `assests/nomade/`.
+  - Comparación entre el trabajo de hoy y el trabajo con Nomade.
+  - Qué incluye, por qué QGIS y un botón para pedir probarlo.
+- Página `/geoia` (`geoia.html`), enlazada desde la tarjeta GEOIA y en el sitemap:
+  - Mapa con los seis casos chilenos.
+  - Ejemplos de reconocimiento satelital con su código para el Code Editor de Earth Engine, con botón para copiarlo: agua, desierto florido, vegetación, incendios, cobertura de suelo y nieve.
+  - El código del desierto florido lleva el crédito y la licencia MIT de geoia-bloom-huasco.
+  - Metro IA por WhatsApp, en diseño: asistente para pasajeros y consultas de geoanálisis para municipios y planificadores.
+
 ## [0.5.1] - 2026-12-06
 
 ### Changed
@@ -73,6 +91,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.6.0]: https://github.com/dannlebeau/geopolis/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/dannlebeau/geopolis/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/dannlebeau/geopolis/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/dannlebeau/geopolis/compare/v0.3.0...v0.4.0
