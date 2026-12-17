@@ -4,6 +4,18 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.9.1] - 2026-12-17
+
+### Changed
+
+- `/academia` indica que el módulo de ejemplo es un caso real, elaborado para una propuesta presentada a un organismo público, y ya no nombra la comuna.
+  - El demo (`academia/demo/`) tampoco la nombra en sus textos visibles: el aviso, el título del caso, la descripción del mapa, una pregunta del quiz y el mensaje al marcar fuera del mapa. El paquete SCORM se regeneró con estos cambios.
+
+### Fixed
+
+- Las comillas angulares se reemplazan por comillas rectas en todo el sitio: `academia.html`, el demo de la Academia, el playground de la API de Mapas, el brochure, el README y este CHANGELOG.
+- La entrada 0.8.0 (programa de voluntariado) se había perdido de este CHANGELOG al resolver un conflicto de merge; se restaura.
+
 ## [0.9.0] - 2026-12-17
 
 ### Changed
@@ -13,6 +25,15 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - "Cómo trabajamos", con cuatro principios, entre ellos los resguardos de probidad del voluntariado;
   - una ficha por socio con formación, especialidad, experiencia, LinkedIn y correo. José Córdova-Fredes suma el diplomado en Formulación y Evaluación de Proyectos de la Universidad de Concepción.
 - El nombre queda unificado como "Córdova-Fredes", igual que en el inicio, y los datos estructurados pasan a `AboutPage` con la organización, su RUT y sus socios.
+
+## [0.8.0] - 2026-12-17
+
+### Added
+
+- Página `/voluntariado` del programa de voluntariado: Geopolis formula sin costo perfiles de inversión pública para comunas con poco equipo y los acompaña hasta la RS. Incluye qué se ofrece, qué incluye y qué no, los pasos, los resguardos de probidad, la experiencia del equipo y cómo postular (5 cupos al mes, respuesta en menos de 3 días hábiles).
+  - Geopolis deja los antecedentes y las respuestas a las observaciones listos; el ingreso al BIP lo hace el municipio.
+  - "Cómo postular" termina en un recuadro "Conversemos", cuyo botón abre un correo a José Córdova-Fredes con asunto y campos listos para completar.
+- Enlaces al programa desde el menú superior, la tarjeta de Formulación de Proyectos y el pie del inicio, y desde el final de `/formulacion-proyectos`. Entre 901 y 1200 px el menú reduce el espacio entre enlaces para que quepa la nueva opción. La página entra en `sitemap.xml`.
 
 ## [0.7.0] - 2026-12-10
 
@@ -90,7 +111,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
-- Demo de la Academia en `academia/demo/`: módulo e-learning «El calor en tu barrio», enlazado desde `academia.html` con los botones "Ver demo" y "Descargar paquete SCORM".
+- Demo de la Academia en `academia/demo/`: módulo e-learning "El calor en tu barrio", enlazado desde `academia.html` con los botones "Ver demo" y "Descargar paquete SCORM".
   - Pasos con la estructura de un curso real: diagnóstico sin nota, cápsulas con voz del navegador y subtítulos, lectura descargable, infografía, caso práctico, quiz que desbloquea la segunda parte con 60 %, foro, trabajo breve, evaluación final con 70 % y certificado descargable marcado como demo.
   - Mapa de Independencia con la distancia de cada cuadro de 100 m al área verde pública más cercana (OpenStreetMap). Al tocarlo indica el refugio de sombra más cercano y los minutos caminando.
   - El avance se guarda en el navegador y, dentro de un LMS, por SCORM 1.2: estado, nota y datos para retomar.
@@ -119,7 +140,9 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.9.1]: https://github.com/dannlebeau/geopolis/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/dannlebeau/geopolis/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/dannlebeau/geopolis/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/dannlebeau/geopolis/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/dannlebeau/geopolis/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/dannlebeau/geopolis/compare/v0.5.1...v0.6.0

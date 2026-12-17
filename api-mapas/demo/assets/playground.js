@@ -108,7 +108,7 @@
         mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
         mapa.once('load', function () { contar('mapa'); });
         mapa.on('style.load', ponerCapas);
-        // El estilo «A color» de OpenFreeMap usa un patrón que no viene en su set de íconos: se entrega vacío.
+        // El estilo "A color" de OpenFreeMap usa un patrón que no viene en su set de íconos: se entrega vacío.
         mapa.on('styleimagemissing', function (e) {
             if (!mapa.hasImage(e.id)) mapa.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) });
         });
@@ -207,7 +207,7 @@
             items = fc.features;
             lista.textContent = '';
             if (!items.length) {
-                lista.innerHTML = '<li class="vacio" role="option" aria-disabled="true">Sin resultados en Chile. Prueba agregando la comuna, por ejemplo «Moneda 1160, Santiago».</li>';
+                lista.innerHTML = '<li class="vacio" role="option" aria-disabled="true">Sin resultados en Chile. Prueba agregando la comuna, por ejemplo "Moneda 1160, Santiago".</li>';
             }
             items.forEach(function (f, i) {
                 var p = f.properties, s = F.partesSugerencia(p);
