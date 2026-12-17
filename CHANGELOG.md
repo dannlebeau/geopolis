@@ -4,6 +4,14 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.8.0] - 2026-12-17
+
+### Added
+
+- Página `/voluntariado` del programa de voluntariado: Geopolis formula sin costo perfiles de inversión pública para comunas con poco equipo y los acompaña hasta la RS. Incluye qué se ofrece, qué incluye y qué no, los pasos, los resguardos de probidad, la experiencia del equipo y cómo postular (5 cupos al mes, respuesta en menos de 3 días hábiles).
+  - El botón de postulación abre un correo a José Córdova-Fredes con asunto y campos listos para completar.
+- Enlaces al programa desde la tarjeta de Formulación de Proyectos y el pie del inicio, y desde el final de `/formulacion-proyectos`. La página entra en `sitemap.xml`.
+
 ## [0.7.0] - 2026-12-10
 
 ### Added
@@ -109,6 +117,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.8.0]: https://github.com/dannlebeau/geopolis/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/dannlebeau/geopolis/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/dannlebeau/geopolis/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/dannlebeau/geopolis/compare/v0.5.1...v0.6.0
