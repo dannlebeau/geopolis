@@ -4,6 +4,16 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.9.0] - 2026-12-17
+
+### Changed
+
+- `/acerca-de` deja de repetir las secciones "Quiénes somos" y "El equipo" del inicio y pasa a tener contenido propio:
+  - datos de la empresa: razón social, RUT, fecha de constitución, cobertura y contacto;
+  - "Cómo trabajamos", con cuatro principios, entre ellos los resguardos de probidad del voluntariado;
+  - una ficha por socio con formación, especialidad, experiencia, LinkedIn y correo. José Córdova-Fredes suma el diplomado en Formulación y Evaluación de Proyectos de la Universidad de Concepción.
+- El nombre queda unificado como "Córdova-Fredes", igual que en el inicio, y los datos estructurados pasan a `AboutPage` con la organización, su RUT y sus socios.
+
 ## [0.7.0] - 2026-12-10
 
 ### Added
@@ -109,6 +119,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.9.0]: https://github.com/dannlebeau/geopolis/compare/v0.8.0...v0.9.0
 [0.7.0]: https://github.com/dannlebeau/geopolis/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/dannlebeau/geopolis/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/dannlebeau/geopolis/compare/v0.5.1...v0.6.0
