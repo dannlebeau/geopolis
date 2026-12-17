@@ -9,7 +9,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 ### Added
 
 - Página `/voluntariado` del programa de voluntariado: Geopolis formula sin costo perfiles de inversión pública para comunas con poco equipo y los acompaña hasta la RS. Incluye qué se ofrece, qué incluye y qué no, los pasos, los resguardos de probidad, la experiencia del equipo y cómo postular (5 cupos al mes, respuesta en menos de 3 días hábiles).
-  - El botón de postulación abre un correo a José Córdova-Fredes con asunto y campos listos para completar.
+  - Geopolis deja los antecedentes y las respuestas a las observaciones listos; el ingreso al BIP lo hace el municipio.
+  - "Cómo postular" termina en un recuadro "Conversemos", cuyo botón abre un correo a José Córdova-Fredes con asunto y campos listos para completar.
 - Enlaces al programa desde la tarjeta de Formulación de Proyectos y el pie del inicio, y desde el final de `/formulacion-proyectos`. La página entra en `sitemap.xml`.
 
 ## [0.7.0] - 2026-12-10
