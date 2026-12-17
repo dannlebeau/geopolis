@@ -310,7 +310,7 @@
                     caja.innerHTML = '<strong>Tu refugio más cercano:</strong> <span></span>, a unos <strong>' + m + ' m</strong> en línea recta. ' +
                         'Caminando, unos ' + Math.max(1, Math.round(r.d / 75)) + ' minutos a paso normal y ' + Math.max(1, Math.round(r.d / 45)) + ' a paso lento.' +
                         (r.d > 300 ? ' <br><em>En la hora de más calor, es un trayecto largo para una persona mayor.</em>' : '') +
-                        (dentroComuna ? '' : ' <br><em>Ojo: marcaste fuera de Independencia; el mapa solo tiene sus áreas verdes.</em>');
+                        (dentroComuna ? '' : ' <br><em>Ojo: marcaste fuera de la comuna; el mapa solo tiene sus áreas verdes.</em>');
                     caja.querySelector('span').textContent = nombreVerde(r.verde);
                 }
                 marcar(pasos.indexOf($('#mapaRefugio').closest('.paso')));
@@ -408,7 +408,7 @@
         c.fillStyle = '#13221a'; c.font = '700 74px "Space Grotesk", sans-serif'; c.fillText(nombre || 'Tu nombre aquí', W / 2, 480, W - 260);
         c.fillStyle = '#4d5f55'; c.font = '400 32px Inter, sans-serif';
         c.fillText('aprobó el módulo de ejemplo', W / 2, 570);
-        c.fillStyle = '#13221a'; c.font = '600 44px "Space Grotesk", sans-serif'; c.fillText('«El calor en tu barrio»', W / 2, 640);
+        c.fillStyle = '#13221a'; c.font = '600 44px "Space Grotesk", sans-serif'; c.fillText('"El calor en tu barrio"', W / 2, 640);
         c.fillStyle = '#4d5f55'; c.font = '400 30px Inter, sans-serif';
         c.fillText('con ' + nota + ' % en la evaluación final · ' + fechaLarga(fecha), W / 2, 720);
         c.font = '400 24px "JetBrains Mono", monospace'; c.fillText('Código: ' + codigo(nombre + '|' + estado.fechaCert + '|' + nota), W / 2, 900);

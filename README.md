@@ -33,7 +33,7 @@ node scripts/generar-cache.mjs "Arica" "Arica y Parinacota"
 
 ## Academia: módulo de ejemplo (demo)
 
-`academia/demo/` es un módulo e-learning completo, «El calor en tu barrio», enlazado desde `academia.html`. No necesita servidor propio: todo es estático.
+`academia/demo/` es un módulo e-learning completo, "El calor en tu barrio", enlazado desde `academia.html`. No necesita servidor propio: todo es estático.
 
 - `index.html` y `assets/`: el curso (pasos, cápsulas narradas con la voz del navegador, cuestionarios, mapa, certificado). El avance se guarda en el navegador y, dentro de un LMS, por SCORM 1.2 (`assets/scorm.js`).
 - `datos/independencia.json`: límite comunal y áreas verdes de Independencia (OpenStreetMap) y una grilla de 100 m con la distancia al área verde más cercana.
