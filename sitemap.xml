@@ -56,6 +56,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.geopolis.cl/atalaya</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.geopolis.cl/geoia</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -4,6 +4,15 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.10.0] - 2026-12-20
+
+### Added
+
+- Atalaya, el plugin de Geopolis para QGIS sobre amenazas naturales, se suma a I+D+I junto a Territorio Nomade:
+  - tarjeta en la sección I+D+I del inicio, que pasa a una grilla de cuatro columnas;
+  - página `/atalaya` con las tres preguntas que responde, las cuatro amenazas (tsunami, aluvión, incendio forestal y multiamenaza), lo que entrega, sus fuentes de datos, el aviso de que es un análisis preliminar y un enlace a su código público;
+  - logo de Atalaya en `assests/atalaya/` y la página en `sitemap.xml`.
+
 ## [0.9.1] - 2026-12-17
 
 ### Changed
@@ -140,6 +149,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.10.0]: https://github.com/dannlebeau/geopolis/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/dannlebeau/geopolis/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/dannlebeau/geopolis/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/dannlebeau/geopolis/compare/v0.7.0...v0.8.0
