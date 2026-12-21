@@ -4,6 +4,12 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.11.1] - 2026-12-20
+
+### Changed
+
+- `/territorio-nomade` actualiza su franja de cifras con las de territorionomade.cl: 95 % menos tiempo para armar la base de una comuna (unos 25 minutos en vez de 9 horas), 28,3 GB de datos nacionales que no se descargan (antes 8,3 GB), 99,9 % menos espacio en disco (la comuna típica guarda 26 MB) y más de 80 capas. Las notas explican el cálculo y la medición del servidor de Nomade.
+
 ## [0.11.0] - 2026-12-20
 
 ### Added
@@ -156,6 +162,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.11.1]: https://github.com/dannlebeau/geopolis/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/dannlebeau/geopolis/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/dannlebeau/geopolis/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/dannlebeau/geopolis/compare/v0.9.0...v0.9.1
