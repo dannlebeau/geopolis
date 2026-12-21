@@ -84,6 +84,8 @@
         .cta-final p{margin:0 auto 1rem;max-width:520px}
         .cta{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--cyan),#2e9a2e);color:#050d1a;padding:.85rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem;margin-top:.6rem}
         .cta.sec{background:none;border:1px solid var(--border);color:var(--text);margin-left:.4rem}
+        .cta-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+        .cta-botones .cta{margin-left:0}
 
         footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
         footer a{color:var(--muted);text-decoration:none;margin:0 .5rem}
@@ -179,8 +181,11 @@
     <div class="cta-final">
         <h2>¿Quieres probar Atalaya en tu comuna?</h2>
         <p>Cuéntanos qué territorio trabajas y qué amenaza te preocupa.</p>
+        <div class="cta-botones">
         <a href="index.html#contacto" class="cta"><i class="fas fa-paper-plane"></i> Quiero probarlo</a>
+        <a href="https://plugins.qgis.org/plugins/Atalaya/" class="cta sec" target="_blank" rel="noopener"><i class="fas fa-puzzle-piece"></i> Ver en plugins.qgis.org</a>
         <a href="https://github.com/dannlebeau/atalaya-qgis" class="cta sec" target="_blank" rel="noopener"><i class="fab fa-github"></i> Ver el código</a>
+        </div>
     </div>
 </main>
 

@@ -214,6 +214,12 @@
         .srv-grid-4{grid-template-columns:repeat(4,1fr)}
         .srv-sub{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--text);margin:3.5rem 0 1.4rem}
         .srv-more:hover i{transform:translateX(3px)}
+        .srv-ico.logo{background:none;padding:0}
+        .srv-ico.logo img{width:50px;height:50px;display:block;border-radius:11px}
+        .srv-ico.logo.claro img{background:#f4f8f6;padding:5px}
+        .srv-links{display:flex;flex-wrap:wrap;column-gap:1.2rem}
+        .srv-links .srv-more.ext{color:var(--muted)}
+        .srv-links .srv-more.ext:hover{color:var(--cyan)}
         .law-ref{font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.03em;margin-bottom:.6rem;display:inline-block;padding:.22rem .6rem;border-radius:5px;position:relative;z-index:1;font-weight:500}
         .law-ref.cyan{color:var(--cyan);background:var(--cyan-dim)}
         .law-ref.green{color:var(--green);background:var(--green-dim)}
@@ -725,26 +731,32 @@
 
             <!-- Territorio Nomade -->
             <div class="srv-card c-green reveal">
-                <div class="srv-ico green"><i class="fas fa-map-location-dot"></i></div>
+                <div class="srv-ico logo claro"><img src="assests/nomade/nomade-logo.svg" width="50" height="50" alt="Logo de Nomade"></div>
                 <div class="law-ref green">Disponible · plugin para QGIS</div>
                 <h3>Territorio Nomade</h3>
                 <p>Tu comuna, provincia o región recortada, al día y lista para analizar en QGIS, sin buscar ni descargar archivos. Incluye geoanálisis y láminas con plantilla, con planes para profesionales, municipios e instituciones.</p>
                 <div class="tags">
                     <span class="tag">QGIS</span><span class="tag">Código abierto</span><span class="tag">Censo 2024</span><span class="tag">Geoanálisis</span>
                 </div>
-                <a class="srv-more" href="territorio-nomade">Conocer Territorio Nomade <i class="fas fa-arrow-right"></i></a>
+                <div class="srv-links">
+                    <a class="srv-more" href="territorio-nomade">Conocer Territorio Nomade <i class="fas fa-arrow-right"></i></a>
+                    <a class="srv-more ext" href="https://plugins.qgis.org/plugins/Nomade/" target="_blank" rel="noopener">plugins.qgis.org <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
             </div>
 
             <!-- Atalaya -->
             <div class="srv-card c-orange reveal d1">
-                <div class="srv-ico orange"><i class="fas fa-house-flood-water"></i></div>
+                <div class="srv-ico logo"><img src="assests/atalaya/atalaya-logo.svg" width="50" height="50" alt="Logo de Atalaya"></div>
                 <div class="law-ref orange">En prueba · plugin para QGIS</div>
                 <h3>Atalaya</h3>
                 <p>Tsunami, aluvión, incendio forestal y multiamenaza para cualquier comuna de Chile: dónde puede pasar, a quién le llega según el Censo 2024 y cuántos minutos hay para salir caminando. Entrega una ficha en lenguaje simple y un mapa listo para imprimir.</p>
                 <div class="tags">
                     <span class="tag">QGIS</span><span class="tag">Código abierto</span><span class="tag">Riesgo</span><span class="tag">Censo 2024</span>
                 </div>
-                <a class="srv-more" href="atalaya">Conocer Atalaya <i class="fas fa-arrow-right"></i></a>
+                <div class="srv-links">
+                    <a class="srv-more" href="atalaya">Conocer Atalaya <i class="fas fa-arrow-right"></i></a>
+                    <a class="srv-more ext" href="https://plugins.qgis.org/plugins/Atalaya/" target="_blank" rel="noopener">plugins.qgis.org <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
             </div>
 
             <!-- GEOIA -->

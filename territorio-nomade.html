@@ -36,7 +36,9 @@
 
         main{max-width:900px;margin:0 auto;padding:4rem 2rem 6rem}
         .eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(86,191,86,.3);border-radius:999px;padding:.4rem 1rem;margin-bottom:1.4rem}
-        h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin-bottom:1.2rem;letter-spacing:-.02em;line-height:1.15}
+        h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+        .titulo{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.2rem}
+        .titulo img{width:64px;height:64px;flex-shrink:0;background:#f4f8f6;border-radius:14px;padding:6px}
         h1 em{font-style:normal;color:var(--cyan)}
         .lead{color:var(--muted);font-size:1.02rem;max-width:700px}
         p{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem;max-width:700px}
@@ -92,6 +94,9 @@
         .cta-final h2{margin-top:0}
         .cta-final p{margin:0 auto 1rem;max-width:520px}
         .cta{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--cyan),#2e9a2e);color:#050d1a;padding:.85rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem;margin-top:.6rem}
+        .cta.sec{background:none;border:1px solid var(--border);color:var(--text)}
+        .cta-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+        @media(max-width:640px){.titulo img{width:48px;height:48px}}
 
         footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
         footer a{color:var(--muted);text-decoration:none;margin:0 .5rem}
@@ -109,7 +114,10 @@
 
 <main>
     <div class="etiquetas"><span class="eyebrow">I+D+I · Plugin para QGIS</span><span class="dev-badge"><span class="dev-dot"></span> Próximamente</span></div>
-    <h1>Territorio Nomade: <em>tu territorio, listo en QGIS</em></h1>
+    <div class="titulo">
+        <img src="assests/nomade/nomade-logo.svg" width="64" height="64" alt="Logo de Nomade: curvas de nivel de la ciudad y del ecosistema con la estrella de la bandera de Chile">
+        <h1>Territorio Nomade: <em>tu territorio, listo en QGIS</em></h1>
+    </div>
     <p class="lead">
         Nomade te entrega la comuna, provincia o región que necesitas: recortada, al día y lista
         para analizar y exportar. Sin buscar portales, descargar archivos nacionales ni
@@ -199,7 +207,10 @@
     <div class="cta-final">
         <h2>¿Quieres probar Nomade antes que nadie?</h2>
         <p>Cuéntanos qué territorio trabajas y te avisamos apenas esté disponible.</p>
-        <a href="index.html#contacto" class="cta"><i class="fas fa-paper-plane"></i> Quiero probarlo</a>
+        <div class="cta-botones">
+            <a href="index.html#contacto" class="cta"><i class="fas fa-paper-plane"></i> Quiero probarlo</a>
+            <a href="https://plugins.qgis.org/plugins/Nomade/" class="cta sec" target="_blank" rel="noopener"><i class="fas fa-puzzle-piece"></i> Ver en plugins.qgis.org</a>
+        </div>
     </div>
 </main>
 
