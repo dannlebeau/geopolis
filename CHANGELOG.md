@@ -12,6 +12,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - tarjeta en la sección I+D+I del inicio, que pasa a una grilla de cuatro columnas;
   - página `/atalaya` con las tres preguntas que responde, las cuatro amenazas (tsunami, aluvión, incendio forestal y multiamenaza), lo que entrega, sus fuentes de datos, el aviso de que es un análisis preliminar y un enlace a su código público;
   - logo de Atalaya en `assests/atalaya/` y la página en `sitemap.xml`.
+- Los dos plugins muestran su logo propio en la tarjeta de I+D+I y en su página, en lugar de un ícono genérico. El de Nomade (`assests/nomade/nomade-logo.svg`, copiado del plugin) va sobre una placa clara para que se lea en el fondo oscuro.
+- Enlaces a la ficha de cada plugin en el repositorio oficial de QGIS (https://plugins.qgis.org/plugins/Nomade/ y https://plugins.qgis.org/plugins/Atalaya/) en las tarjetas y en el cierre de cada página. Mientras no estén publicados ahí, esos enlaces dan error 404.
 
 ## [0.9.1] - 2026-12-17
 
