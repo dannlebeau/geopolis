@@ -8,8 +8,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
-- Página `/trazo` con la ficha de **trazo · por Geopolis**, la app de terreno de la consultora: qué captura, dónde funciona, qué entrega, cómo se conecta con SITIC (terreno → GeoJSON → geoportal), lo que está en desarrollo (formularios georreferenciados, fotos, sincronización y trabajo en equipo) y una tabla de detalles técnicos. Se anuncia que se publicará en `trazo.geopolis.cl`, todavía sin enlace porque el subdominio no está creado.
-- Tarjeta de trazo en I+D+I, con el ícono del propio producto, y una línea en las características de SITIC que enlaza a la ficha.
+- Página `/trazo` con la ficha de **trazo · por Geopolis**, la app de terreno de la consultora: qué captura, dónde funciona, qué entrega, cómo se conecta con SITIC (terreno → GeoJSON → geoportal), lo que está en desarrollo (formularios georreferenciados, fotos, sincronización y trabajo en equipo) y una tabla de detalles técnicos. La ficha enlaza a la app publicada en `https://trazo.geopolis.cl` desde el aviso de estado y desde el botón "Abrir trazo".
+- Tarjeta de trazo en I+D+I, con el ícono del propio producto, el estado "En prueba" y dos enlaces (la ficha y `trazo.geopolis.cl`), más una línea en las características de SITIC que enlaza a la ficha.
 - `/trazo` en el `sitemap.xml`.
 
 ### Changed
