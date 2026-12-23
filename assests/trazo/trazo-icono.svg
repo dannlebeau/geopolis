@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ícono de trazo: un área trazada con sus vértices. El contenido queda dentro de la zona segura (80 %) para íconos "maskable". -->
+  <rect width="512" height="512" fill="#0b6e4f"/>
+  <path d="M150 190 L270 130 L370 230 L330 370 L170 350 Z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="22" stroke-linejoin="round"/>
+  <g fill="#0b6e4f" stroke="#ffffff" stroke-width="14">
+    <circle cx="150" cy="190" r="22"/>
+    <circle cx="270" cy="130" r="22"/>
+    <circle cx="370" cy="230" r="22"/>
+    <circle cx="330" cy="370" r="22"/>
+    <circle cx="170" cy="350" r="22"/>
+  </g>
+</svg>
