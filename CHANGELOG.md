@@ -4,6 +4,18 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.12.0] - 2026-12-23
+
+### Added
+
+- Página `/trazo` con la ficha de **trazo · por Geopolis**, la app de terreno de la consultora: qué captura, dónde funciona, qué entrega, cómo se conecta con SITIC (terreno → GeoJSON → geoportal), lo que está en desarrollo (formularios georreferenciados, fotos, sincronización y trabajo en equipo) y una tabla de detalles técnicos. Se anuncia que se publicará en `trazo.geopolis.cl`, todavía sin enlace porque el subdominio no está creado.
+- Tarjeta de trazo en I+D+I, con el ícono del propio producto, y una línea en las características de SITIC que enlaza a la ficha.
+- `/trazo` en el `sitemap.xml`.
+
+### Changed
+
+- La grilla de I+D+I pasa de cuatro a tres columnas: con cinco productos, cuatro columnas dejaban una tarjeta sola en la segunda fila.
+
 ## [0.11.1] - 2026-12-20
 
 ### Changed
@@ -162,6 +174,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
   - Las consultas se envían como formulario y viven en `assets/js/consultas.js`, compartido con el generador.
 - Al colapsar el panel izquierdo del visualizador quedaba una franja negra de 300 px y el mapa no se ensanchaba: el panel solo se desplazaba con `transform`. Ahora colapsa con margen y el mapa recalcula su tamaño. El botón ☰ ya no tapa el título ni el zoom.
 
+[0.12.0]: https://github.com/dannlebeau/geopolis/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/dannlebeau/geopolis/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/dannlebeau/geopolis/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/dannlebeau/geopolis/compare/v0.9.1...v0.10.0
